@@ -1,43 +1,73 @@
 name: D1 backup
 
-# Runs nightly at 03:00 UTC (~05:00 in Tirana) and on manual dispatch.
-# Exports the production D1 database via Wrangler and uploads the dump as a
-# GitHub Actions artifact (90-day retention on the free tier — effectively a free,
-# automated nightly backup with no laptop required).
+# Every night at 03:00 UTC (04:00 or 05:00 in Tirana), and on demand from the Actions tab:
+# exports the production D1 database, encrypts the dump and keeps it as a GitHub Actions artifact
+# for 90 days.
+#
+# The dump holds guests' names, emails and phone numbers, so it is never uploaded unencrypted.
+# Repository secrets needed (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN  API token with "D1: Edit" permission for this account
+#   BACKUP_PASSPHRASE     a long passphrase; keep a copy somewhere safe, it is needed to restore
+#
+# To read a backup: download the artifact, unzip it, then run
+#   gpg --decrypt pellumbat-e-paqes-<date>.sql.gpg > backup.sql
+# (on Windows, install Gpg4win first). Restoring is described in DEPLOY.md.
 
 on:
   schedule:
     - cron: "0 3 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   export:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - name: Check that the secrets are set
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN repository secret."
+            exit 1
+          fi
+          if [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::error::Add the BACKUP_PASSPHRASE repository secret. Backups contain personal data and are never uploaded unencrypted."
+            exit 1
+          fi
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Install Wrangler
-        run: npm install --no-save wrangler@^3
+        run: npm install --no-save wrangler@^4
 
       - name: Export D1
         env:
-          # Set CLOUDFLARE_API_TOKEN as a repository secret with the
-          # "D1: Edit" permission scoped to this account.
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           mkdir -p backups
           npx wrangler d1 export pellumbat-e-paqes --remote \
             --output "backups/pellumbat-e-paqes-$(date -u +%Y-%m-%dT%H-%M-%S).sql"
 
-      - name: Upload backup artifact
+      - name: Encrypt
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          for file in backups/*.sql; do
+            printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+              --symmetric --cipher-algo AES256 --output "$file.gpg" "$file"
+            rm -f "$file"
+          done
+
+      - name: Upload encrypted backup
         uses: actions/upload-artifact@v4
         with:
           name: d1-backup-${{ github.run_id }}
-          path: backups/*.sql
+          path: backups/*.sql.gpg
+          if-no-files-found: error
           retention-days: 90

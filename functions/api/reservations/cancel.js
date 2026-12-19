@@ -1,12 +1,43 @@
-import { cleanString, jsonResponse, readJsonBody, rowToReservation } from "../../_shared.js";
+import { RATE_LIMITS, checkRateLimit, rateLimitedResponse, recordAttempt } from "../../_auth.js";
+import { sendCancellationNotice } from "../../_email.js";
+import {
+  LIMITS,
+  cleanString,
+  errorResponse,
+  getClientIp,
+  jsonResponse,
+  normalizeCancellationCode,
+  publicReservation,
+  readJsonBody,
+  rowToReservation,
+  runInBackground,
+} from "../../_shared.js";
 
-export async function onRequestPost({ request, env }) {
+// Public: a guest cancels with their email and cancellation code.
+// Wrong guesses are limited per connection and per email address, so codes can't be brute-forced.
+export async function onRequestPost(context) {
+  const { request, env } = context;
   const input = await readJsonBody(request);
   const email = cleanString(input.email).toLowerCase();
-  const cancellationCode = cleanString(input.cancellationCode).toUpperCase();
+  const cancellationCode = normalizeCancellationCode(input.cancellationCode);
 
   if (!email || !cancellationCode) {
-    return jsonResponse({ error: "Email and cancellation code are required." }, 400);
+    return errorResponse(400, "missing_fields", "Email and cancellation code are required.");
+  }
+  if (email.length > LIMITS.email || cancellationCode.length > 16) {
+    return errorResponse(400, "too_long", "One of the fields is too long.");
+  }
+
+  const ipKey = `cancel:${getClientIp(request) || "unknown"}`;
+  const emailKey = `cancel-email:${email}`;
+  for (const key of [ipKey, emailKey]) {
+    const limit = await checkRateLimit(env, key);
+    if (!limit.allowed) {
+      return rateLimitedResponse(
+        limit.retryAfterSeconds,
+        "Too many attempts. Please try again later, or call or message us on WhatsApp.",
+      );
+    }
   }
 
   const row = await env.DB.prepare(
@@ -16,20 +47,33 @@ export async function onRequestPost({ request, env }) {
     .first();
 
   if (!row) {
-    return jsonResponse({ error: "No reservation matched that email and cancellation code." }, 404);
+    await recordAttempt(env, ipKey, RATE_LIMITS.cancel);
+    await recordAttempt(env, emailKey, RATE_LIMITS.cancelEmail);
+    return errorResponse(404, "not_found", "No reservation matched that email and cancellation code.");
   }
 
   if (row.status === "Canceled") {
-    return jsonResponse({ reservation: rowToReservation(row) });
+    return jsonResponse({ reservation: publicReservation(rowToReservation(row)) });
+  }
+  if (row.status === "Completed") {
+    return errorResponse(409, "cannot_cancel", "This reservation has already taken place.");
   }
 
   const now = new Date().toISOString();
   await env.DB.prepare(
-    "UPDATE reservations SET status = ?, canceled_by = ?, canceled_at = ?, updated_at = ? WHERE id = ?",
+    "UPDATE reservations SET status = 'Canceled', canceled_by = 'customer', canceled_at = ?, updated_at = ? WHERE id = ?",
   )
-    .bind("Canceled", "customer", now, now, row.id)
+    .bind(now, now, row.id)
     .run();
 
-  const updated = { ...row, status: "Canceled", canceled_by: "customer", canceled_at: now, updated_at: now };
-  return jsonResponse({ reservation: rowToReservation(updated) });
+  const reservation = rowToReservation({
+    ...row,
+    status: "Canceled",
+    canceled_by: "customer",
+    canceled_at: now,
+    updated_at: now,
+  });
+  await runInBackground(context, sendCancellationNotice(reservation, env, { origin: new URL(request.url).origin }));
+
+  return jsonResponse({ reservation: publicReservation(reservation) });
 }

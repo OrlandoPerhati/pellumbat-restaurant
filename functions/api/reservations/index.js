@@ -1,70 +1,112 @@
+import { RATE_LIMITS, checkRateLimit, rateLimitedResponse, recordAttempt, requireAdmin } from "../../_auth.js";
+import { sendReservationEmails } from "../../_email.js";
 import {
-  availabilityForDate,
   cleanString,
+  errorResponse,
   getClientIp,
+  insertReservation,
+  isValidIsoDate,
   jsonResponse,
-  partyCount,
+  publicReservation,
   readJsonBody,
-  requireAdmin,
   rowToReservation,
+  runInBackground,
   validateReservation,
   verifyTurnstileToken,
 } from "../../_shared.js";
-import { sendReservationEmails } from "../../_email.js";
 
+// Admin list. Optional filters: ?from=YYYY-MM-DD&to=YYYY-MM-DD&kind=table|event
 export async function onRequestGet({ request, env }) {
   const denied = await requireAdmin(request, env);
   if (denied) return denied;
 
+  const url = new URL(request.url);
+  const conditions = [];
+  const binds = [];
+  for (const [param, sql] of [
+    ["from", "date >= ?"],
+    ["to", "date <= ?"],
+  ]) {
+    const value = cleanString(url.searchParams.get(param));
+    if (!value) continue;
+    if (!isValidIsoDate(value)) return errorResponse(400, "invalid_date", `"${param}" must be a date (YYYY-MM-DD).`);
+    conditions.push(sql);
+    binds.push(value);
+  }
+  const kind = cleanString(url.searchParams.get("kind"));
+  if (kind === "table" || kind === "event") {
+    conditions.push("kind = ?");
+    binds.push(kind);
+  }
+
+  const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
   const { results } = await env.DB.prepare(
-    "SELECT * FROM reservations ORDER BY date ASC, time ASC",
-  ).all();
+    `SELECT * FROM reservations ${where} ORDER BY date ASC, time ASC, created_at ASC`,
+  )
+    .bind(...binds)
+    .all();
   return jsonResponse({ reservations: (results || []).map(rowToReservation) });
 }
 
-export async function onRequestPost({ request, env }) {
+// Public booking / event enquiry.
+export async function onRequestPost(context) {
+  const { request, env } = context;
+
+  // Successful requests per connection are capped too, so nobody can use the form to flood the
+  // team (or strangers' inboxes) with confirmation emails.
+  const bookingKey = `book:${getClientIp(request) || "unknown"}`;
+  const limit = await checkRateLimit(env, bookingKey);
+  if (!limit.allowed) {
+    return rateLimitedResponse(
+      limit.retryAfterSeconds,
+      "Too many requests from this connection. Please call or message us on WhatsApp.",
+    );
+  }
+
   const input = await readJsonBody(request);
 
-  // Verify the Turnstile token before doing anything else — cheapest way to drop bot traffic.
-  const turnstileToken = cleanString(input["cf-turnstile-response"]);
-  const verification = await verifyTurnstileToken(turnstileToken, getClientIp(request), env);
-  if (!verification.success) {
-    return jsonResponse({ error: "Verification failed. Please refresh the page and try again." }, 400);
-  }
+  // Verify Turnstile before anything else: the cheapest way to drop bot traffic.
+  const verification = await verifyTurnstile(input, request, env);
+  if (verification) return verification;
 
-  const { reservation, error } = validateReservation(input);
-  if (error) return jsonResponse({ error }, 400);
+  const { reservation, error, code } = validateReservation(input);
+  if (error) return errorResponse(400, code, error);
 
-  const slots = await availabilityForDate(reservation.date, env);
-  const slot = slots.find((item) => item.time === reservation.time);
-  if (!slot || slot.seatsLeft < partyCount(reservation.party)) {
-    return jsonResponse({ error: "That time is full. Please choose another time." }, 409);
-  }
+  const saved = await insertReservation(env, reservation);
+  if (!saved) return errorResponse(409, "slot_full", "That time is full. Please choose another time.");
 
-  await env.DB.prepare(
-    `INSERT INTO reservations (
-      id, name, email, phone, date, time, party, notes, status,
-      cancellation_code, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  )
-    .bind(
-      reservation.id,
-      reservation.name,
-      reservation.email,
-      reservation.phone,
-      reservation.date,
-      reservation.time,
-      reservation.party,
-      reservation.notes,
-      reservation.status,
-      reservation.cancellationCode,
-      reservation.createdAt,
+  await recordAttempt(env, bookingKey, RATE_LIMITS.booking);
+
+  let sameDayEvents = 0;
+  if (reservation.kind === "event") {
+    const row = await env.DB.prepare(
+      "SELECT COUNT(*) AS total FROM reservations WHERE kind = 'event' AND date = ? AND id <> ? AND status NOT IN ('Completed', 'Canceled')",
     )
-    .run();
+      .bind(reservation.date, reservation.id)
+      .first();
+    sameDayEvents = Number(row?.total) || 0;
+  }
 
-  // Send confirmation emails. Failures inside the helper are logged but never thrown,
-  // so a Resend outage cannot block a customer from completing a booking.
-  await sendReservationEmails(reservation, env);
+  // Emails go out after the response, so a slow or failing email service never blocks the guest.
+  await runInBackground(
+    context,
+    sendReservationEmails(reservation, env, { origin: new URL(request.url).origin, sameDayEvents }),
+  );
 
-  return jsonResponse({ reservation }, 201);
+  return jsonResponse({ reservation: publicReservation(reservation) }, 201);
+}
+
+async function verifyTurnstile(input, request, env) {
+  const result = await verifyTurnstileToken(cleanString(input["cf-turnstile-response"]), request, env);
+  if (result.misconfigured) {
+    return errorResponse(
+      503,
+      "bookings_unavailable",
+      "Online requests are temporarily unavailable. Please call or message us on WhatsApp.",
+    );
+  }
+  if (!result.success) {
+    return errorResponse(400, "verification_failed", "Verification failed. Please refresh the page and try again.");
+  }
+  return null;
 }

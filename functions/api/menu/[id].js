@@ -1,14 +1,9 @@
-import {
-  jsonResponse,
-  readJsonBody,
-  requireAdmin,
-  rowToMenuItem,
-  validateMenuItem,
-} from "../../_shared.js";
+import { requireAdmin } from "../../_auth.js";
+import { errorResponse, jsonResponse, readJsonBody, rowToMenuItem, validateMenuItem } from "../../_shared.js";
 
 async function findById(env, id) {
   return env.DB.prepare(
-    "SELECT id, category, name, description, price, tags, available FROM menu_items WHERE id = ?",
+    "SELECT id, category, subcategory, name, description, price, tags, available, position FROM menu_items WHERE id = ?",
   )
     .bind(id)
     .first();
@@ -19,20 +14,20 @@ export async function onRequestPatch({ request, env, params }) {
   if (denied) return denied;
 
   const existing = await findById(env, params.id);
-  if (!existing) return jsonResponse({ error: "Menu item not found." }, 404);
+  if (!existing) return errorResponse(404, "not_found", "Menu item not found.");
 
-  const input = await readJsonBody(request);
-  const merged = { ...rowToMenuItem(existing), ...input };
-  const { item, error } = validateMenuItem(merged, existing.id);
-  if (error) return jsonResponse({ error }, 400);
+  // Only the fields that were sent change; everything else keeps its current value.
+  const merged = { ...rowToMenuItem(existing), ...(await readJsonBody(request)) };
+  const { item, error, code } = validateMenuItem(merged, existing.id);
+  if (error) return errorResponse(400, code, error);
 
   await env.DB.prepare(
-    "UPDATE menu_items SET category = ?, name = ?, description = ?, price = ?, tags = ?, available = ? WHERE id = ?",
+    "UPDATE menu_items SET category = ?, subcategory = ?, name = ?, description = ?, price = ?, tags = ?, available = ? WHERE id = ?",
   )
-    .bind(item.category, item.name, item.description, item.price, item.tags, item.available ? 1 : 0, item.id)
+    .bind(item.category, item.subcategory, item.name, item.description, item.price, item.tags, item.available ? 1 : 0, item.id)
     .run();
 
-  return jsonResponse({ item });
+  return jsonResponse({ item: { ...item, position: Number(existing.position) || 0 } });
 }
 
 export async function onRequestDelete({ request, env, params }) {
@@ -40,7 +35,7 @@ export async function onRequestDelete({ request, env, params }) {
   if (denied) return denied;
 
   const existing = await findById(env, params.id);
-  if (!existing) return jsonResponse({ error: "Menu item not found." }, 404);
+  if (!existing) return errorResponse(404, "not_found", "Menu item not found.");
 
   await env.DB.prepare("DELETE FROM menu_items WHERE id = ?").bind(params.id).run();
   return jsonResponse({ item: rowToMenuItem(existing) });

@@ -3,186 +3,309 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pëllumbat e Paqes Admin</title>
-    <meta name="description" content="Reservation dashboard for Pëllumbat e Paqes." />
-    <link rel="stylesheet" href="styles.css" />
+    <!-- Staff only: keep this page out of search results. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin | Pëllumbat e Paqes</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body class="admin-body">
-    <!-- Admin header: gives staff quick access to the public website, dashboard tabs, refresh, and logout. -->
+    <!-- Header: link to the website, language switch, panel tabs, refresh and logout. -->
     <header class="admin-header">
       <a class="brand" href="/">
-        <span class="brand-mark">PP</span>
+        <span class="brand-mark" aria-hidden="true">PP</span>
         <span>Pëllumbat e Paqes</span>
       </a>
-      <nav class="admin-nav" aria-label="Admin navigation">
-        <a href="/" data-admin-i18n="nav.website">Website</a>
-        <button class="language-toggle admin-language-toggle" type="button" data-admin-language-toggle aria-label="Switch language">English</button>
-        <button class="ghost-button is-hidden" type="button" data-admin-tab="reservations" data-admin-i18n="nav.reservations">Reservations</button>
-        <button class="ghost-button is-hidden" type="button" data-admin-tab="menu" data-admin-i18n="nav.menu">Menu</button>
-        <button class="button button-primary is-hidden" type="button" data-refresh>
+      <nav class="admin-nav" data-admin-i18n-aria="nav.label" aria-label="Navigimi i adminit">
+        <a href="/" data-admin-i18n="nav.website">Faqja</a>
+        <button class="language-toggle admin-language-toggle" type="button" lang="en" data-admin-language-toggle data-admin-i18n="language.button" data-admin-i18n-aria="language.label" aria-label="Kalo në anglisht">English</button>
+        <button class="ghost-button" type="button" data-admin-tab="reservations" aria-pressed="true" data-admin-i18n="nav.reservations" hidden>Rezervime</button>
+        <button class="ghost-button" type="button" data-admin-tab="menu" aria-pressed="false" data-admin-i18n="nav.menu" hidden>Menuja</button>
+        <button class="button button-primary" type="button" data-refresh hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 12a9 9 0 0 1-15.4 6.4L3 16M3 21v-5h5M3 12A9 9 0 0 1 18.4 5.6L21 8M21 3v5h-5" />
           </svg>
-          <span data-admin-i18n="nav.refresh">Refresh</span>
+          <span data-admin-i18n="nav.refresh">Rifresko</span>
         </button>
-        <button class="ghost-button is-hidden" type="button" data-logout data-admin-i18n="nav.logout">Log out</button>
+        <button class="ghost-button" type="button" data-logout data-admin-i18n="nav.logout" hidden>Dil</button>
       </nav>
     </header>
 
     <main class="admin-shell">
-      <!-- Login panel: protects the dashboard while keeping the prototype simple and local. -->
-      <section class="login-panel" data-login-panel aria-labelledby="login-title">
+      <p class="admin-hint admin-session-check" data-session-check data-admin-i18n="session.checking">Po kontrollohet hyrja...</p>
+
+      <!-- Login: the server sets a secure, HttpOnly session cookie when the password is right. -->
+      <section class="login-panel" data-login-panel aria-labelledby="login-title" hidden>
         <div>
-          <p class="eyebrow" data-admin-i18n="login.eyebrow">Protected area</p>
-          <h1 id="login-title" data-admin-i18n="login.title">Admin login</h1>
-          <p data-admin-i18n="login.copy">Use the local admin password to manage reservations and menu items.</p>
+          <p class="eyebrow" data-admin-i18n="login.eyebrow">Zonë e mbrojtur</p>
+          <h1 id="login-title" data-admin-i18n="login.title">Hyrja e adminit</h1>
+          <p data-admin-i18n="login.copy">Shkruani fjalëkalimin e adminit për të menaxhuar rezervimet dhe menunë.</p>
         </div>
         <form class="login-form" data-login-form>
           <label>
-            <span data-admin-i18n="login.password">Password</span>
+            <span data-admin-i18n="login.password">Fjalëkalimi</span>
             <input type="password" name="password" autocomplete="current-password" required />
           </label>
-          <button class="button button-primary" type="submit" data-admin-i18n="login.button">Log in</button>
-          <p class="form-note" data-login-note aria-live="polite"></p>
+          <button class="button button-primary" type="submit" data-admin-i18n="login.button">Hyr</button>
+          <p class="form-note" data-login-note role="status" aria-live="polite"></p>
         </form>
       </section>
 
-      <!-- Admin app: hidden until login succeeds, then controlled by admin.js. -->
-      <section class="admin-app is-hidden" data-admin-app>
-        <!-- Summary: high-level reservation counts for a fast daily overview. -->
+      <!-- Dashboard: shown once the session is confirmed. -->
+      <section class="admin-app" data-admin-app hidden>
         <section class="admin-hero" aria-labelledby="admin-title">
-        <div>
-          <p class="eyebrow" data-admin-i18n="dashboard.eyebrow">Admin dashboard</p>
-          <h1 id="admin-title" data-admin-i18n="dashboard.title">Reservations</h1>
-          <p data-admin-i18n="dashboard.copy">Review incoming table requests and move each booking through its current status.</p>
-        </div>
-        <div class="admin-stats" aria-label="Reservation summary">
-          <article>
-            <span data-stat="total">0</span>
-            <p data-admin-i18n="stats.total">Total</p>
-          </article>
-          <article>
-            <span data-stat="new">0</span>
-            <p data-admin-i18n="stats.new">New</p>
-          </article>
-          <article>
-            <span data-stat="confirmed">0</span>
-            <p data-admin-i18n="stats.confirmed">Confirmed</p>
-          </article>
-        </div>
-      </section>
+          <div>
+            <p class="eyebrow" data-admin-i18n="dashboard.eyebrow">Paneli i adminit</p>
+            <h1 id="admin-title" data-admin-i18n="dashboard.title">Rezervime</h1>
+            <p data-admin-i18n="dashboard.copy">Shikoni kërkesat e reja për evente dhe tavolina, dhe përditësoni statusin e secilës.</p>
+          </div>
+          <div class="admin-stats" data-admin-i18n-aria="stats.label" aria-label="Përmbledhje e rezervimeve">
+            <article>
+              <span data-stat="new">0</span>
+              <p data-admin-i18n="stats.new">Të reja</p>
+            </article>
+            <article>
+              <span data-stat="events">0</span>
+              <p data-admin-i18n="stats.events">Evente në vijim</p>
+            </article>
+            <article>
+              <span data-stat="confirmed">0</span>
+              <p data-admin-i18n="stats.confirmed">Të konfirmuara</p>
+            </article>
+            <article>
+              <span data-stat="total">0</span>
+              <p data-admin-i18n="stats.total">Gjithsej</p>
+            </article>
+          </div>
+        </section>
 
-      <!-- Reservations panel: staff can filter requests and update each booking's status. -->
-      <section class="admin-panel" data-admin-panel="reservations" aria-labelledby="reservation-list-title">
-        <div class="admin-panel-header">
-          <h2 id="reservation-list-title" data-admin-i18n="reservations.requests">Requests</h2>
-          <div class="admin-toolbar">
-            <label class="filter-control toolbar-search">
-              <span data-admin-i18n="reservations.search">Search</span>
-              <input type="search" data-search placeholder="Name or email" data-admin-i18n-placeholder="reservations.searchPlaceholder" />
-            </label>
-            <label class="filter-control">
-              <span data-admin-i18n="reservations.status">Status</span>
-              <select data-filter>
-                <option value="All" data-admin-i18n="status.all">All</option>
-                <option value="New" data-admin-i18n="status.new">New</option>
-                <option value="Confirmed" data-admin-i18n="status.confirmed">Confirmed</option>
-                <option value="Waiting" data-admin-i18n="status.waiting">Waiting</option>
-                <option value="Completed" data-admin-i18n="status.completed">Completed</option>
-                <option value="Canceled" data-admin-i18n="status.canceled">Canceled</option>
-              </select>
-            </label>
+        <!-- Reservations: filters, list or calendar, pages, CSV export. -->
+        <section class="admin-panel" data-admin-panel="reservations" aria-labelledby="reservation-list-title">
+          <div class="admin-panel-header">
+            <h2 id="reservation-list-title" data-admin-i18n="reservations.requests">Kërkesat</h2>
             <div class="toolbar-actions">
-              <div class="view-toggle" role="tablist" aria-label="View mode">
-                <button class="view-toggle-btn is-active" type="button" role="tab" aria-selected="true" data-view="list" data-admin-i18n="reservations.viewList">List</button>
-                <button class="view-toggle-btn" type="button" role="tab" aria-selected="false" data-view="calendar" data-admin-i18n="reservations.viewCalendar">Calendar</button>
+              <div class="view-toggle" role="group" data-admin-i18n-aria="reservations.viewLabel" aria-label="Pamja">
+                <button class="view-toggle-btn is-active" type="button" aria-pressed="true" data-view="list" data-admin-i18n="reservations.viewList">Listë</button>
+                <button class="view-toggle-btn" type="button" aria-pressed="false" data-view="calendar" data-admin-i18n="reservations.viewCalendar">Kalendar</button>
               </div>
               <button class="ghost-button" type="button" data-csv-export>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
                 </svg>
-                <span data-admin-i18n="reservations.exportCsv">Export CSV</span>
+                <span data-admin-i18n="reservations.exportCsv">Eksporto CSV</span>
               </button>
             </div>
           </div>
-        </div>
 
-        <div class="reservation-list" data-reservation-list>
-          <p class="empty-state" data-admin-i18n="reservations.loading">Loading reservations...</p>
-        </div>
+          <div class="admin-toolbar">
+            <label class="filter-control toolbar-search">
+              <span data-admin-i18n="reservations.search">Kërko</span>
+              <input type="search" data-search placeholder="Emër, email, telefon ose kod" data-admin-i18n-placeholder="reservations.searchPlaceholder" />
+            </label>
+            <label class="filter-control">
+              <span data-admin-i18n="reservations.status">Statusi</span>
+              <select data-filter-status>
+                <option value="All" data-admin-i18n="status.all">Të gjitha</option>
+                <option value="New" data-admin-i18n="status.New">I ri</option>
+                <option value="Confirmed" data-admin-i18n="status.Confirmed">I konfirmuar</option>
+                <option value="Waiting" data-admin-i18n="status.Waiting">Në pritje</option>
+                <option value="Completed" data-admin-i18n="status.Completed">I përfunduar</option>
+                <option value="Canceled" data-admin-i18n="status.Canceled">I anuluar</option>
+              </select>
+            </label>
+            <label class="filter-control">
+              <span data-admin-i18n="reservations.kind">Lloji</span>
+              <select data-filter-kind>
+                <option value="all" data-admin-i18n="reservations.kindAll">Të gjitha</option>
+                <option value="event" data-admin-i18n="reservations.kindEvent">Evente</option>
+                <option value="table" data-admin-i18n="reservations.kindTable">Tavolina</option>
+              </select>
+            </label>
+            <label class="filter-control" data-list-only>
+              <span data-admin-i18n="reservations.from">Nga data</span>
+              <input type="date" data-filter-from />
+            </label>
+            <label class="filter-control" data-list-only>
+              <span data-admin-i18n="reservations.to">Deri më</span>
+              <input type="date" data-filter-to />
+            </label>
+            <button class="ghost-button" type="button" data-all-dates data-list-only data-admin-i18n="reservations.allDates">Të gjitha datat</button>
+          </div>
+          <label class="check-control notify-control">
+            <input type="checkbox" data-notify checked />
+            <span data-admin-i18n="reservations.notify">Njofto klientin me email kur konfirmoj ose anuloj</span>
+          </label>
 
-        <!-- Calendar view: month grid with reservation counts per day. Hidden until the user toggles it on. -->
-        <div class="reservation-calendar is-hidden" data-reservation-calendar>
-          <header class="calendar-header">
-            <button class="ghost-button calendar-nav" type="button" data-calendar-prev aria-label="Previous month">&lsaquo;</button>
-            <h3 data-calendar-month></h3>
-            <button class="ghost-button calendar-nav" type="button" data-calendar-next aria-label="Next month">&rsaquo;</button>
-          </header>
-          <div class="calendar-weekdays" data-calendar-weekdays aria-hidden="true"></div>
-          <div class="calendar-grid" data-calendar-grid></div>
-          <div class="calendar-day-panel is-hidden" data-calendar-day-panel></div>
-        </div>
-      </section>
+          <!-- Calendar view: month grid with active bookings per day. -->
+          <div class="reservation-calendar" data-reservation-calendar hidden>
+            <header class="calendar-header">
+              <button class="ghost-button calendar-nav" type="button" data-calendar-prev data-admin-i18n-aria="reservations.calendarPrev" aria-label="Muaji i kaluar">&lsaquo;</button>
+              <h3 data-calendar-month aria-live="polite"></h3>
+              <button class="ghost-button calendar-nav" type="button" data-calendar-next data-admin-i18n-aria="reservations.calendarNext" aria-label="Muaji tjetër">&rsaquo;</button>
+            </header>
+            <div class="calendar-weekdays" data-calendar-weekdays aria-hidden="true"></div>
+            <div class="calendar-grid" data-calendar-grid></div>
+            <div class="calendar-day-panel" data-calendar-day-panel></div>
+          </div>
 
-        <!-- Menu editor: lets staff update the public menu without touching index.html. -->
-        <section class="admin-panel is-hidden" data-admin-panel="menu" aria-labelledby="menu-editor-title">
+          <div class="reservation-list" data-reservation-list>
+            <p class="empty-state" data-admin-i18n="reservations.loading">Po ngarkohen rezervimet...</p>
+          </div>
+
+          <nav class="pagination" data-pagination data-admin-i18n-aria="reservations.pages" aria-label="Faqet" hidden>
+            <p data-page-info></p>
+            <div class="pagination-buttons">
+              <button class="ghost-button" type="button" data-page-prev data-admin-i18n="reservations.prev">‹ Mbrapa</button>
+              <button class="ghost-button" type="button" data-page-next data-admin-i18n="reservations.next">Para ›</button>
+            </div>
+          </nav>
+        </section>
+
+        <!-- Menu editor: add, edit, hide, reorder and delete what the public menu shows. -->
+        <section class="admin-panel" data-admin-panel="menu" aria-labelledby="menu-editor-title" hidden>
           <div class="admin-panel-header">
-            <h2 id="menu-editor-title" data-admin-i18n="menu.editor">Menu editor</h2>
-            <p class="admin-hint" data-admin-i18n="menu.hint">Changes appear on the public menu immediately after refresh.</p>
+            <h2 id="menu-editor-title" data-admin-i18n="menu.editor">Editori i menusë</h2>
+            <p class="admin-hint" data-admin-i18n="menu.hint">Ndryshimet shfaqen në menunë publike sapo faqja rifreskohet.</p>
           </div>
 
           <form class="menu-editor-form" data-menu-form>
+            <p class="eyebrow form-wide menu-form-mode" data-menu-form-mode>Artikull i ri</p>
             <label>
-              <span data-admin-i18n="menu.category">Category</span>
+              <span data-admin-i18n="menu.category">Kategoria</span>
               <select name="category" required>
-                <option value="small" data-admin-i18n="menu.small">Small plates</option>
-                <option value="mains" data-admin-i18n="menu.mains">Mains</option>
-                <option value="drinks" data-admin-i18n="menu.drinks">Drinks</option>
+                <option value="drinks" data-admin-i18n="menu.drinks">Pije</option>
+                <option value="small" data-admin-i18n="menu.small">Antipasta</option>
+                <option value="mains" data-admin-i18n="menu.mains">Pjata kryesore</option>
               </select>
             </label>
             <label>
-              <span data-admin-i18n="menu.name">Name</span>
-              <input type="text" name="name" required />
+              <span data-admin-i18n="menu.subcategory">Nënkategoria</span>
+              <input type="text" name="subcategory" maxlength="60" list="subcategory-options" autocomplete="off" />
+              <small class="admin-hint" data-admin-i18n="menu.subcategoryHint">P.sh. Kafeteri ose Birrë. Artikujt me të njëjtën nënkategori shfaqen bashkë.</small>
+            </label>
+            <datalist id="subcategory-options" data-subcategory-options></datalist>
+            <label>
+              <span data-admin-i18n="menu.name">Emri</span>
+              <input type="text" name="name" maxlength="120" required />
             </label>
             <label>
-              <span data-admin-i18n="menu.price">Price</span>
-              <input type="text" name="price" placeholder="$18" required />
+              <span data-admin-i18n="menu.price">Çmimi</span>
+              <input type="text" name="price" maxlength="40" placeholder="150 L" required />
             </label>
             <label>
-              <span data-admin-i18n="menu.tags">Tags</span>
-              <input type="text" name="tags" placeholder="Vegetarian, Seasonal" data-admin-i18n-placeholder="menu.tagsPlaceholder" />
+              <span data-admin-i18n="menu.tags">Etiketa</span>
+              <input type="text" name="tags" maxlength="200" placeholder="Vegjetariane, Sezonale" data-admin-i18n-placeholder="menu.tagsPlaceholder" />
             </label>
             <label class="form-wide">
-              <span data-admin-i18n="menu.description">Description</span>
-              <textarea name="description" rows="3" required></textarea>
+              <span data-admin-i18n="menu.description">Përshkrimi (opsional)</span>
+              <textarea name="description" rows="3" maxlength="500"></textarea>
             </label>
             <label class="check-control">
               <input type="checkbox" name="available" checked />
-              <span data-admin-i18n="menu.availablePublic">Available on public menu</span>
+              <span data-admin-i18n="menu.availablePublic">E dukshme në menunë publike</span>
             </label>
-            <button class="button button-primary" type="submit" data-admin-i18n="menu.add">Add item</button>
-            <p class="form-note" data-menu-note aria-live="polite"></p>
+            <div class="menu-form-actions">
+              <button class="button button-primary" type="submit" data-menu-submit>Shto artikull</button>
+              <button class="ghost-button" type="button" data-menu-cancel-edit data-admin-i18n="menu.cancelEdit" hidden>Anulo ndryshimin</button>
+            </div>
+            <p class="form-note form-wide" data-menu-note role="status" aria-live="polite"></p>
           </form>
 
+          <div class="admin-toolbar menu-list-toolbar">
+            <label class="filter-control">
+              <span data-admin-i18n="menu.filterCategory">Shfaq</span>
+              <select data-menu-filter>
+                <option value="all" data-admin-i18n="menu.filterAll">Të gjitha kategoritë</option>
+                <option value="drinks" data-admin-i18n="menu.drinks">Pije</option>
+                <option value="small" data-admin-i18n="menu.small">Antipasta</option>
+                <option value="mains" data-admin-i18n="menu.mains">Pjata kryesore</option>
+              </select>
+            </label>
+            <label class="filter-control toolbar-search">
+              <span data-admin-i18n="menu.search">Kërko</span>
+              <input type="search" data-menu-search placeholder="Emri i artikullit" data-admin-i18n-placeholder="menu.searchPlaceholder" />
+            </label>
+          </div>
+
           <div class="admin-menu-list" data-admin-menu-list>
-            <p class="empty-state" data-admin-i18n="menu.loading">Loading menu...</p>
+            <p class="empty-state" data-admin-i18n="menu.loading">Po ngarkohet menuja...</p>
           </div>
         </section>
       </section>
     </main>
 
-    <div class="admin-modal is-hidden" data-confirm-modal role="dialog" aria-modal="true" aria-labelledby="confirm-title">
-      <div class="admin-modal-panel">
-        <p class="eyebrow" data-admin-i18n="modal.eyebrow">Confirm action</p>
-        <h2 id="confirm-title" data-admin-i18n="modal.title">Delete reservation?</h2>
-        <p data-confirm-message data-admin-i18n="modal.copy">This will permanently remove the reservation from the local records.</p>
+    <!-- Edit modal: change a request's details (date, time, guests, contact, notes). -->
+    <div class="admin-modal" data-edit-modal role="dialog" aria-modal="true" aria-labelledby="edit-title" hidden>
+      <form class="admin-modal-panel is-wide" data-edit-form>
+        <p class="eyebrow" data-admin-i18n="edit.eyebrow">Ndrysho kërkesën</p>
+        <h2 id="edit-title" data-edit-title></h2>
+        <div class="admin-edit-grid">
+          <label>
+            <span data-admin-i18n="edit.name">Emri</span>
+            <input type="text" name="name" maxlength="100" autocomplete="off" required />
+          </label>
+          <label>
+            <span data-admin-i18n="edit.email">Email-i</span>
+            <input type="email" name="email" maxlength="254" autocomplete="off" required />
+          </label>
+          <label>
+            <span data-admin-i18n="edit.phone">Telefoni</span>
+            <input type="tel" name="phone" maxlength="40" autocomplete="off" data-edit-phone />
+          </label>
+          <label>
+            <span data-admin-i18n="edit.date">Data</span>
+            <input type="date" name="date" required />
+          </label>
+          <label data-edit-kind="table">
+            <span data-admin-i18n="edit.time">Ora</span>
+            <select name="time" data-edit-time required></select>
+          </label>
+          <label data-edit-kind="table">
+            <span data-admin-i18n="edit.partySize">Numri i personave</span>
+            <input type="number" name="partySize" min="1" max="18" step="1" inputmode="numeric" required />
+          </label>
+          <label data-edit-kind="event">
+            <span data-admin-i18n="edit.eventType">Lloji i eventit</span>
+            <select name="eventType" data-edit-event-type required></select>
+          </label>
+          <label data-edit-kind="event">
+            <span data-admin-i18n="edit.guests">Numri i të ftuarve</span>
+            <input type="number" name="guests" min="1" max="1000" step="1" inputmode="numeric" required />
+          </label>
+          <label>
+            <span data-admin-i18n="edit.language">Gjuha e klientit</span>
+            <select name="language">
+              <option value="sq">Shqip</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <label class="form-wide">
+            <span data-admin-i18n="edit.notes">Shënime</span>
+            <textarea name="notes" rows="4" maxlength="1000"></textarea>
+          </label>
+        </div>
+        <p class="form-note" data-edit-note role="status" aria-live="polite"></p>
         <div class="admin-modal-actions">
-          <button class="ghost-button" type="button" data-confirm-cancel data-admin-i18n="modal.keep">Keep reservation</button>
-          <button class="ghost-button danger" type="button" data-confirm-delete data-admin-i18n="modal.delete">Delete reservation</button>
+          <button class="ghost-button" type="button" data-edit-cancel data-admin-i18n="edit.cancel">Anulo</button>
+          <button class="button button-primary" type="submit" data-admin-i18n="edit.save">Ruaj ndryshimet</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Confirm modal: shared by "delete reservation" and "delete menu item". -->
+    <div class="admin-modal" data-confirm-modal role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message" hidden>
+      <div class="admin-modal-panel">
+        <p class="eyebrow" data-admin-i18n="modal.eyebrow">Konfirmo veprimin</p>
+        <h2 id="confirm-title" data-confirm-title></h2>
+        <p id="confirm-message" data-confirm-message></p>
+        <div class="admin-modal-actions">
+          <button class="ghost-button" type="button" data-confirm-cancel data-admin-i18n="modal.keep">Mos e fshi</button>
+          <button class="ghost-button danger" type="button" data-confirm-delete data-admin-i18n="modal.delete">Fshi</button>
         </div>
       </div>
     </div>
 
-    <script src="admin.js"></script>
+    <script src="/admin-i18n.js"></script>
+    <script src="/admin.js"></script>
   </body>
 </html>

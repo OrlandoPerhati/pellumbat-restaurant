@@ -9,4 +9,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://pellumbat-e-paqes.pages.dev/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pellumbat-e-paqes.pages.dev/" />
   </url>
+  <url>
+    <loc>https://pellumbat-e-paqes.pages.dev/privacy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>

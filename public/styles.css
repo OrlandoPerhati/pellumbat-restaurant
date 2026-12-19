@@ -1,3 +1,20 @@
+/* Self-hosted variable fonts (see /fonts/README.txt). One file per family covers every weight used. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("/fonts/playfair-display-latin.woff2") format("woff2");
+}
+
 :root {
   /* Design tokens: reusable colors, shadows, and font choices for the whole site. */
   color-scheme: light;
@@ -19,6 +36,11 @@
 
 * {
   box-sizing: border-box;
+}
+
+/* The hidden attribute always wins, even over components that set their own display value. */
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -207,11 +229,28 @@ textarea {
   color: inherit;
 }
 
+/* The three lines of the phone menu button. They must be blocks: an empty inline span has no size. */
 .nav-toggle span:not(.sr-only) {
+  display: block;
   width: 18px;
   height: 2px;
   margin: 4px auto;
+  border-radius: 2px;
   background: currentColor;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+/* While the menu is open the lines turn into a close (x) mark. Lines are 6px apart. */
+.nav-toggle[aria-expanded="true"] span:nth-of-type(2) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-of-type(3) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-of-type(4) {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 .hero {
@@ -260,6 +299,50 @@ textarea {
   background:
     linear-gradient(90deg, rgba(12, 16, 14, 0.86) 0%, rgba(12, 16, 14, 0.55) 42%, rgba(12, 16, 14, 0.2) 100%),
     linear-gradient(0deg, rgba(12, 16, 14, 0.74) 0%, rgba(12, 16, 14, 0) 48%);
+}
+
+.hero-pause {
+  position: absolute;
+  right: clamp(16px, 4vw, 40px);
+  bottom: clamp(18px, 4vw, 40px);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 250, 240, 0.4);
+  border-radius: 999px;
+  background: rgba(12, 16, 14, 0.42);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.hero-pause:hover {
+  background: rgba(12, 16, 14, 0.62);
+}
+
+.hero-pause:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.hero-pause svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-pause .icon-play,
+.hero-pause.is-paused .icon-pause {
+  display: none;
+}
+
+.hero-pause.is-paused .icon-play {
+  display: block;
 }
 
 .hero-content {
@@ -325,7 +408,17 @@ textarea {
 .button:hover,
 .button:focus-visible {
   transform: translateY(-1px);
-  outline: none;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
 }
 
 .button:active {
@@ -694,6 +787,20 @@ textarea {
   font-size: clamp(1.24rem, 2vw, 1.55rem);
 }
 
+/* Slim card for items that are just a name and a price (most of the bar list). */
+.menu-item.is-compact {
+  min-height: 0;
+  padding: 16px 20px;
+}
+
+.menu-item.is-compact h3 {
+  font-size: 1.08rem;
+}
+
+.menu-item.is-compact .menu-item-heading {
+  align-items: baseline;
+}
+
 .menu-item-heading {
   display: flex;
   justify-content: space-between;
@@ -754,74 +861,56 @@ textarea {
   line-height: 1.7;
 }
 
-.testimonials-section {
-  /* Social proof: 3 quotes side-by-side on desktop, stacked on mobile. */
-  padding: clamp(68px, 10vw, 116px) clamp(18px, 6vw, 86px);
+.reviews-section {
+  /* Reviews: sends guests to real public reviews (Google) and photos (Instagram). */
+  padding: clamp(56px, 8vw, 96px) clamp(18px, 6vw, 86px);
   background: var(--paper);
 }
 
-.testimonial-grid {
+.reviews-card {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2.4vw, 26px);
-}
-
-.testimonial {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: clamp(26px, 3vw, 38px);
+  justify-items: start;
+  gap: 4px;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 52px);
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--cream);
   box-shadow: 0 18px 42px rgba(31, 37, 34, 0.08);
 }
 
-/* Decorative oversized quotation mark in clay. */
-.testimonial::before {
-  content: "\201C";
-  position: absolute;
-  top: 8px;
-  left: 14px;
+.reviews-card h2 {
+  margin: 0;
   font-family: var(--display-font);
-  font-size: 5rem;
-  line-height: 1;
-  color: var(--clay);
-  opacity: 0.22;
-  pointer-events: none;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  line-height: 1.02;
 }
 
-.testimonial-quote {
-  position: relative;
-  margin: 12px 0 0;
-  font-family: var(--display-font);
-  font-size: clamp(1.05rem, 1.6vw, 1.18rem);
-  font-style: italic;
-  line-height: 1.55;
-  color: var(--ink);
-}
-
-.testimonial footer {
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  display: grid;
-  gap: 2px;
-}
-
-.testimonial footer strong {
-  font-size: 0.96rem;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.testimonial footer span {
-  font-size: 0.84rem;
-  font-weight: 700;
+.reviews-card p:not(.eyebrow) {
+  max-width: 620px;
+  margin: 14px 0 0;
   color: var(--muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.reviews-actions,
+.events-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.reviews-actions {
+  margin-top: 26px;
+}
+
+/* On light backgrounds the secondary button needs dark text and border. */
+.reviews-card .button-secondary {
+  background: transparent;
+  border-color: rgba(31, 37, 34, 0.28);
+  color: var(--ink);
 }
 
 .faq-section {
@@ -1029,6 +1118,35 @@ textarea {
   gap: 12px;
 }
 
+.map-embed {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 250, 240, 0.16);
+}
+
+.map-embed.is-loaded {
+  display: block;
+  padding-top: 24px;
+}
+
+.map-embed iframe {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 250, 240, 0.06);
+}
+
+.location-panel .map-note {
+  margin: 0;
+  color: rgba(255, 250, 240, 0.6);
+  font-size: 0.88rem;
+}
+
 .contact-row a {
   min-height: 44px;
   display: inline-flex;
@@ -1165,6 +1283,74 @@ textarea {
   grid-column: 1 / -1;
 }
 
+/* Event / table switch: two large radio "pills". Radios keep native keyboard support. */
+.kind-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.kind-switch legend {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.reserve-form .kind-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffdf7;
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.reserve-form .kind-option input {
+  width: 18px;
+  min-height: 0;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.reserve-form .kind-option:has(input:checked) {
+  border-color: var(--clay);
+  background: rgba(183, 68, 50, 0.08);
+}
+
+.reserve-form .kind-option:has(input:focus-visible) {
+  outline: 3px solid rgba(95, 122, 97, 0.32);
+  outline-offset: 2px;
+}
+
+.form-consent {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.form-consent a {
+  color: var(--clay);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .reserve-form .button {
   grid-column: 1 / -1;
   width: fit-content;
@@ -1254,6 +1440,12 @@ textarea {
 .site-footer p:first-child {
   color: var(--cream);
   font-weight: 900;
+}
+
+.footer-legal a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footer-socials {
@@ -1389,6 +1581,11 @@ textarea {
     width: 44px;
     height: 44px;
   }
+
+  /* ...and let it drop back down while the bar is hidden. */
+  .reserve-bar-hidden .scroll-top {
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
 }
 
 /* Lightbox: a fullscreen modal that opens when a gallery image is clicked. */
@@ -1453,7 +1650,11 @@ textarea {
 .lightbox-close:hover,
 .lightbox-close:focus-visible {
   background: rgba(255, 250, 240, 0.22);
-  outline: none;
+}
+
+.lightbox-close:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
 }
 
 /* Make gallery figures look clickable on hover. */
@@ -1477,6 +1678,7 @@ textarea {
   }
 
   .hero > img,
+  .hero-slideshow img,
   .gallery-grid img,
   .gallery-grid figcaption,
   .tab-indicator,
@@ -1518,6 +1720,10 @@ textarea {
 
 .ghost-button {
   min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0 12px;
@@ -1530,7 +1736,18 @@ textarea {
 .ghost-button:hover,
 .ghost-button:focus-visible {
   border-color: rgba(95, 122, 97, 0.42);
-  outline: none;
+}
+
+.ghost-button:focus-visible,
+.view-toggle-btn:focus-visible,
+.calendar-cell:focus-visible {
+  outline: 3px solid rgba(95, 122, 97, 0.45);
+  outline-offset: 2px;
+}
+
+.ghost-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .ghost-button.danger {
@@ -1630,7 +1847,7 @@ textarea {
 
 .admin-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(100px, 1fr));
+  grid-template-columns: repeat(4, minmax(96px, 1fr));
   gap: 12px;
 }
 
@@ -1952,7 +2169,8 @@ textarea {
   padding: 20px;
 }
 
-.admin-menu-card h3 {
+.admin-menu-card h3,
+.admin-menu-card h4 {
   margin: 4px 0 6px;
   font-size: 1.32rem;
 }
@@ -1969,8 +2187,9 @@ textarea {
   gap: 10px;
 }
 
-.check-control {
-  display: flex !important;
+.check-control,
+.menu-editor-form .check-control {
+  display: flex;
   align-items: center;
   gap: 8px;
 }
@@ -2170,10 +2389,6 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .testimonial-grid {
-    grid-template-columns: 1fr;
-  }
-
   .menu-list {
     grid-template-columns: 1fr;
   }
@@ -2279,6 +2494,16 @@ textarea {
     display: flex;
     /* Push the bar above the iPhone home-indicator using the safe-area inset. */
     bottom: max(14px, env(safe-area-inset-bottom));
+    transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 0s;
+  }
+
+  /* Hidden over the hero and the booking form (set by script.js). Visibility also takes it out of the tab order. */
+  .mobile-reserve-bar.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(calc(100% + 24px));
+    pointer-events: none;
+    transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms;
   }
 
   .site-footer {
@@ -2331,3 +2556,371 @@ textarea {
   }
 }
 
+
+/* Privacy page --------------------------------------------------------------- */
+.legal-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+.legal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px clamp(18px, 6vw, 86px);
+  background: var(--charcoal);
+  color: var(--cream);
+}
+
+.legal-languages {
+  display: flex;
+  gap: 8px;
+}
+
+.legal-languages a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 250, 240, 0.32);
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.legal-languages a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.legal-page {
+  flex: 1;
+  width: min(760px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 80px) 0;
+  line-height: 1.7;
+}
+
+.legal-page section + section {
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 1px solid var(--line);
+}
+
+.legal-page h1 {
+  margin: 0 0 18px;
+  font-family: var(--display-font);
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1.02;
+}
+
+.legal-page h2 {
+  margin: 34px 0 8px;
+  font-size: 1.2rem;
+}
+
+.legal-page p,
+.legal-page li {
+  color: #3d4540;
+}
+
+.legal-page ul {
+  padding-left: 20px;
+}
+
+.legal-page li + li {
+  margin-top: 8px;
+}
+
+.legal-page a {
+  color: var(--clay);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Admin dashboard additions ------------------------------------------------------- */
+.admin-session-check {
+  padding: 40px 0;
+  text-align: center;
+}
+
+.admin-panel-header .toolbar-actions {
+  justify-content: flex-end;
+}
+
+.admin-panel > .admin-toolbar {
+  margin-bottom: 12px;
+}
+
+.notify-control {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.reservation-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.kind-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.kind-event {
+  background: rgba(196, 139, 59, 0.2);
+  color: #7a4f12;
+}
+
+.kind-table {
+  background: rgba(31, 37, 34, 0.08);
+  color: var(--ink);
+}
+
+.reservation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.reservation-card.is-canceled {
+  opacity: 0.72;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.pagination p {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.pagination-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.reservation-calendar {
+  margin-bottom: 18px;
+}
+
+.calendar-cell.has-event .calendar-day-count {
+  background: var(--gold);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.admin-modal-panel.is-wide {
+  width: min(760px, 100%);
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+}
+
+.admin-modal-panel.is-wide h2 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.admin-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.admin-edit-grid label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.admin-edit-grid input,
+.admin-edit-grid select,
+.admin-edit-grid textarea {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fffdf7;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.admin-edit-grid textarea {
+  min-height: 96px;
+  padding-top: 12px;
+  resize: vertical;
+}
+
+.admin-edit-grid .form-wide {
+  grid-column: 1 / -1;
+}
+
+.menu-editor-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.menu-editor-form .form-wide,
+.menu-editor-form .menu-form-actions {
+  grid-column: 1 / -1;
+}
+
+.menu-form-mode {
+  margin: 0;
+}
+
+.menu-editor-form small {
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.menu-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.menu-editor-form.is-editing {
+  padding: 16px;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  background: rgba(196, 139, 59, 0.06);
+}
+
+.menu-list-toolbar {
+  margin-top: 28px;
+}
+
+.admin-menu-group {
+  margin: 18px 0 0;
+  font-size: 1.05rem;
+}
+
+.admin-menu-card.is-unavailable {
+  opacity: 0.7;
+}
+
+.admin-menu-card.is-editing {
+  border-color: var(--gold);
+}
+
+.menu-card-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.menu-order-buttons {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.icon-button {
+  width: 40px;
+  padding: 0;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 900px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .admin-edit-grid,
+  .menu-editor-form {
+    grid-template-columns: 1fr;
+  }
+
+  .reservation-badges {
+    justify-content: flex-start;
+  }
+
+  .menu-card-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* Icons inside admin buttons (CSV export) stay icon-sized. */
+.ghost-button svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Four counters fit better under the heading than beside it. */
+.admin-hero {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.admin-stats {
+  max-width: 760px;
+}
+
+@media (max-width: 620px) {
+  /* On phones the admin header scrolls away instead of covering a quarter of the screen,
+     and its controls sit in a compact three-column grid. */
+  .admin-header {
+    position: static;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .admin-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .admin-nav > * {
+    width: 100%;
+    min-height: 40px;
+    margin: 0;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .admin-nav > a {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+}

@@ -1,3 +1,7 @@
+-- Baseline schema: exactly what the database looked like before migrations were introduced.
+-- Every statement is "IF NOT EXISTS", so applying this to the existing production database
+-- changes nothing; on a fresh database it creates the starting tables.
+
 CREATE TABLE IF NOT EXISTS menu_items (
   id TEXT PRIMARY KEY,
   category TEXT NOT NULL,
@@ -36,8 +40,6 @@ CREATE TABLE IF NOT EXISTS sessions (
 
 CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at);
 
--- Tracks failed admin login attempts per client IP so we can lock out brute-force attackers.
--- Successful logins delete the row; expired windows reset on the next attempt.
 CREATE TABLE IF NOT EXISTS login_attempts (
   ip TEXT PRIMARY KEY,
   attempts INTEGER NOT NULL DEFAULT 0,

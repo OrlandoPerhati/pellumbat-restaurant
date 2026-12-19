@@ -1,24 +1,28 @@
 {
-  "name": "restaurant-website",
-  "version": "1.0.0",
+  "name": "pellumbat-e-paqes",
+  "version": "2.0.0",
   "private": true,
-  "description": "Wedding, events, bar, and restaurant website. Static frontend on Cloudflare Pages, API on Pages Functions, data in Cloudflare D1.",
+  "description": "Website for Pëllumbat e Paqes (weddings, events, bar and restaurant in Tirana): static pages on Cloudflare Pages, API on Pages Functions, data in Cloudflare D1.",
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
-    "start": "node server.js",
-    "dev": "wrangler pages dev",
-    "check": "node --check server.js && node --check public/script.js && node --check public/admin.js",
+    "dev": "npm run db:migrate:local && wrangler pages dev",
+    "check": "node scripts/check-syntax.js",
     "test": "node --test tests/*.test.js",
-    "db:create": "wrangler d1 create pellumbat-e-paqes",
-    "db:schema:local": "wrangler d1 execute pellumbat-e-paqes --local --file=./schema.sql",
-    "db:seed:local": "wrangler d1 execute pellumbat-e-paqes --local --file=./seed.sql",
-    "db:schema:remote": "wrangler d1 execute pellumbat-e-paqes --remote --file=./schema.sql",
-    "db:seed:remote": "wrangler d1 execute pellumbat-e-paqes --remote --file=./seed.sql",
-    "deploy": "wrangler pages deploy",
+    "i18n": "node scripts/sync-i18n.js",
     "images": "node scripts/convert-images.js",
-    "backup": "node scripts/backup-db.js"
+    "db:create": "wrangler d1 create pellumbat-e-paqes",
+    "db:migrate:local": "wrangler d1 migrations apply pellumbat-e-paqes --local",
+    "db:migrate:remote": "wrangler d1 migrations apply pellumbat-e-paqes --remote",
+    "db:seed:local": "wrangler d1 execute pellumbat-e-paqes --local --file=./seed.sql",
+    "db:seed:remote": "wrangler d1 execute pellumbat-e-paqes --remote --file=./seed.sql",
+    "deploy": "npm run check && npm test && wrangler pages deploy",
+    "backup": "node scripts/backup-db.js",
+    "set-domain": "node scripts/set-domain.js"
   },
   "devDependencies": {
-    "sharp": "^0.34.5",
-    "wrangler": "^3.78.0"
+    "sharp": "^0.35.6",
+    "wrangler": "^4.176.0"
   }
 }

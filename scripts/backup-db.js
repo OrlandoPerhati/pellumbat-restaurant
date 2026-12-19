@@ -6,8 +6,8 @@
 // replayed against an empty D1 (or SQLite) to reconstruct everything: schema +
 // every row of every table.
 //
-// In CI this runs from .github/workflows/backup.yml on a daily cron. Locally you can
-// run it any time you want a manual snapshot before a risky change.
+// The nightly GitHub backup (.github/workflows/backup.yml) does the same export and encrypts it.
+// This local copy is not encrypted: keep it on your own computer (backups/ is gitignored).
 
 const { execSync } = require("node:child_process");
 const fs = require("node:fs");

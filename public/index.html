@@ -5,14 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="Pellumbat e Paqes organizon dasma, evente, bar dhe restaurant me pervoje 19-vjecare dhe parking falas. Kontakt dhe WhatsApp: +355 686264646."
+      content="Pëllumbat e Paqes në Tiranë: dasma, fejesa, ditëlindje, evente, bar dhe restorant. Përvojë 19-vjeçare, sallë deri në 350 mysafirë dhe parkim falas. WhatsApp: +355 686264646."
     />
     <meta name="theme-color" content="#1f2522" />
 
-    <!-- Favicon: an SVG mark with the PP monogram. Modern browsers prefer SVG; old ones will quietly skip it. -->
+    <!-- Favicon: an SVG mark with the PP monogram. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Preload the LCP hero image so the browser starts the download alongside the HTML, not after. -->
+    <!-- Fonts are served from this site (no Google request). Preloading them avoids a late text swap. -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Preload the first hero photo so the browser fetches it alongside the HTML, not after. -->
     <link rel="preload" as="image" href="/assets/venue/exterior-main.webp" fetchpriority="high" />
 
     <!-- Open Graph: controls how the link looks when shared on WhatsApp, Facebook, LinkedIn, etc. -->
@@ -20,345 +24,337 @@
     <meta property="og:locale" content="sq_AL" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:site_name" content="Pëllumbat e Paqes" />
-    <meta property="og:title" content="Pëllumbat e Paqes — Dasma, Evente, Bar & Restaurant" />
-    <meta property="og:description" content="Ambient mikpritës me përvojë 19-vjeçare për dasma, fejesa, ditëlindje dhe evente private. Parking falas. Kontakt WhatsApp: +355 686264646." />
+    <meta property="og:title" content="Pëllumbat e Paqes — Dasma, Evente, Bar & Restorant" />
+    <meta
+      property="og:description"
+      content="Ambient mikpritës me përvojë 19-vjeçare për dasma, fejesa, ditëlindje dhe evente private. Parkim falas. Kontakt WhatsApp: +355 686264646."
+    />
     <meta property="og:url" content="https://pellumbat-e-paqes.pages.dev/" />
-    <meta property="og:image" content="https://pellumbat-e-paqes.pages.dev/assets/venue/exterior-main.png" />
+    <meta property="og:image" content="https://pellumbat-e-paqes.pages.dev/assets/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="783" />
+    <meta property="og:image:height" content="410" />
     <meta property="og:image:alt" content="Hyrja e ambientit Pëllumbat e Paqes natën, e ndriçuar." />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
 
-    <!-- Twitter Card: same idea but Twitter/X uses its own tags. -->
+    <!-- Twitter / X card. -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Pëllumbat e Paqes — Dasma, Evente, Bar & Restaurant" />
-    <meta name="twitter:description" content="Ambient mikpritës me përvojë 19-vjeçare për dasma, fejesa, ditëlindje dhe evente private." />
-    <meta name="twitter:image" content="https://pellumbat-e-paqes.pages.dev/assets/venue/exterior-main.png" />
+    <meta name="twitter:title" content="Pëllumbat e Paqes — Dasma, Evente, Bar & Restorant" />
+    <meta
+      name="twitter:description"
+      content="Ambient mikpritës me përvojë 19-vjeçare për dasma, fejesa, ditëlindje dhe evente private."
+    />
+    <meta name="twitter:image" content="https://pellumbat-e-paqes.pages.dev/assets/og-image.jpg" />
 
-    <title>Pëllumbat e Paqes | Dasma, Evente, Bar & Restaurant</title>
+    <title>Pëllumbat e Paqes | Dasma, Evente, Bar & Restorant</title>
+    <link rel="canonical" href="https://pellumbat-e-paqes.pages.dev/" />
 
-    <!-- Google Fonts: Playfair Display for headlines, Inter for body. preconnect saves ~100ms on first render. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&display=swap" />
-
-    <!-- JSON-LD structured data: helps Google show this venue as a rich card in search results
-         with name, address, phone, photo, and "wedding venue" classification. -->
+    <!-- JSON-LD structured data: helps Google show the venue as a rich result
+         with name, address, phone, photo and capacity. -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": ["Restaurant", "EventVenue"],
-          "@id": "https://pellumbat-e-paqes.pages.dev/#venue",
-          "name": "Pëllumbat e Paqes",
-          "description": "Ambient mikpritës me përvojë 19-vjeçare për dasma, fejesa, ditëlindje dhe evente private. Parking falas.",
-          "url": "https://pellumbat-e-paqes.pages.dev/",
-          "image": "https://pellumbat-e-paqes.pages.dev/assets/venue/exterior-main.png",
-          "telephone": "+355686264646",
-          "priceRange": "$$",
-          "servesCuisine": ["Mediterranean", "Albanian"],
-          "acceptsReservations": true,
-          "hasMap": "https://www.google.com/maps/search/?api=1&query=P%C3%ABllumbat%20e%20Paqes%2C%20Rruga%20e%20Arb%C3%ABrit%201%2C%20Tiran%C3%AB%2C%20Albania",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Rruga e Arbërit 1",
-            "addressLocality": "Tiranë",
-            "addressCountry": "AL"
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["Restaurant", "EventVenue"],
+            "@id": "https://pellumbat-e-paqes.pages.dev/#venue",
+            "name": "Pëllumbat e Paqes",
+            "description": "Ambient mikpritës me përvojë 19-vjeçare për dasma, fejesa, ditëlindje dhe evente private. Parkim falas.",
+            "url": "https://pellumbat-e-paqes.pages.dev/",
+            "image": "https://pellumbat-e-paqes.pages.dev/assets/og-image.jpg",
+            "telephone": "+355686264646",
+            "priceRange": "$$",
+            "servesCuisine": ["Mediterranean", "Albanian"],
+            "acceptsReservations": true,
+            "maximumAttendeeCapacity": 350,
+            "hasMap": "https://www.google.com/maps/search/?api=1&query=P%C3%ABllumbat%20e%20Paqes%2C%20Rruga%20e%20Arb%C3%ABrit%201%2C%20Tiran%C3%AB%2C%20Albania",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rruga e Arbërit 1",
+              "addressLocality": "Tiranë",
+              "addressCountry": "AL"
+            },
+            "amenityFeature": [
+              { "@type": "LocationFeatureSpecification", "name": "Free parking", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Wedding venue", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Private events", "value": true }
+            ],
+            "sameAs": ["https://wa.me/355686264646", "https://www.instagram.com/pellumbatepaqes/"]
           },
-          "amenityFeature": [
-            { "@type": "LocationFeatureSpecification", "name": "Free parking", "value": true },
-            { "@type": "LocationFeatureSpecification", "name": "Wedding venue", "value": true },
-            { "@type": "LocationFeatureSpecification", "name": "Private events", "value": true }
-          ],
-          "sameAs": [
-            "https://wa.me/355686264646",
-            "https://www.instagram.com/pellumbatepaqes/"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://pellumbat-e-paqes.pages.dev/#website",
-          "url": "https://pellumbat-e-paqes.pages.dev/",
-          "name": "Pëllumbat e Paqes",
-          "inLanguage": ["sq", "en"],
-          "publisher": { "@id": "https://pellumbat-e-paqes.pages.dev/#venue" }
-        }
-      ]
-    }
+          {
+            "@type": "WebSite",
+            "@id": "https://pellumbat-e-paqes.pages.dev/#website",
+            "url": "https://pellumbat-e-paqes.pages.dev/",
+            "name": "Pëllumbat e Paqes",
+            "inLanguage": ["sq", "en"],
+            "publisher": { "@id": "https://pellumbat-e-paqes.pages.dev/#venue" }
+          }
+        ]
+      }
     </script>
 
-    <link rel="stylesheet" href="styles.css" />
-    <!-- Cloudflare Turnstile: invisible-by-default CAPTCHA replacement that protects the reservation form from bots. -->
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <!-- Skip link: invisible until focused. Lets keyboard users jump past the nav to the main content. -->
-    <a class="skip-link" href="#top">Skip to content</a>
+    <!-- Skip link: invisible until focused. Lets keyboard users jump past the navigation. -->
+    <a class="skip-link" href="#top" data-i18n="skip">Kalo te përmbajtja</a>
 
     <!-- Header: fixed navigation that stays available while visitors scroll. -->
     <header class="site-header" data-header>
-      <a class="brand" href="#top" aria-label="Pëllumbat e Paqes home">
-        <span class="brand-mark">PP</span>
+      <a class="brand" href="#top" aria-label="Pëllumbat e Paqes">
+        <span class="brand-mark" aria-hidden="true">PP</span>
         <span>Pëllumbat e Paqes</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="sr-only">Open navigation</span>
+        <span class="sr-only" data-i18n="nav.toggle">Navigimi</span>
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
       </button>
 
       <nav class="site-nav" id="site-nav" data-nav>
-        <a href="#menu" data-i18n="nav.menu">Menu</a>
-        <a href="#events" data-i18n="nav.events">Events</a>
-        <a href="#story" data-i18n="nav.story">Story</a>
-        <a href="#faq" data-i18n="nav.faq">FAQ</a>
-        <a href="#visit" data-i18n="nav.visit">Visit</a>
-        <a class="nav-cta" href="#reserve" data-i18n="nav.reserve">Reserve</a>
-        <button class="language-toggle" type="button" data-language-toggle aria-label="Switch language">English</button>
+        <a href="#menu" data-i18n="nav.menu">Menuja</a>
+        <a href="#events" data-i18n="nav.events">Evente</a>
+        <a href="#story" data-i18n="nav.story">Rreth nesh</a>
+        <a href="#faq" data-i18n="nav.faq">Pyetje</a>
+        <a href="#visit" data-i18n="nav.visit">Kontakt</a>
+        <a class="nav-cta" href="#reserve" data-i18n="nav.reserve">Rezervo</a>
+        <button
+          class="language-toggle"
+          type="button"
+          lang="en"
+          data-language-toggle
+          data-i18n="language.button"
+          data-i18n-aria="language.label"
+          aria-label="Kalo në anglisht"
+        >English</button>
       </nav>
     </header>
 
-    <main id="top">
-      <!-- Hero: the first impression of the restaurant, with photo, brand message, and primary calls to action. -->
+    <main id="top" tabindex="-1">
+      <!-- Hero: photo slideshow, brand message and the two main actions. -->
       <section class="hero" aria-labelledby="hero-title">
+        <!-- Only the first photo loads with the page; the others load after it (see script.js). -->
         <div class="hero-slideshow" data-hero-slideshow aria-hidden="true">
-          <img src="assets/venue/exterior-main.webp" alt="" class="is-active" fetchpriority="high" />
-          <img src="assets/venue/wedding-hall-blue.webp" alt="" />
-          <img src="assets/venue/engagement-stage.webp" alt="" />
-          <img src="assets/venue/wedding-banquet.webp" alt="" />
+          <img src="/assets/venue/exterior-main.webp" alt="" class="is-active" width="896" height="410" fetchpriority="high" />
+          <img data-src="/assets/venue/wedding-hall-blue.webp" alt="" width="689" height="862" />
+          <img data-src="/assets/venue/engagement-stage.webp" alt="" width="868" height="672" />
+          <img data-src="/assets/venue/wedding-banquet.webp" alt="" width="904" height="668" />
         </div>
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-content">
-          <p class="eyebrow" data-i18n="hero.eyebrow">Seasonal plates. Easy evenings. Good tables.</p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Dasma. Evente. Bar. Restorant.</p>
           <h1 id="hero-title">Pëllumbat e Paqes</h1>
-          <p class="hero-copy" data-i18n="hero.copy">
-            Ambient per dasma, evente, bar dhe restaurant me pervoje 19-vjecare, parking falas dhe kontakt direkt ne WhatsApp.
-          </p>
-          <div class="hero-actions" aria-label="Primary actions">
+          <p class="hero-copy" data-i18n="hero.copy">Pëllumbat e Paqes është një ambient mikpritës për dasma, evente, bar dhe restorant. Na kontaktoni në WhatsApp ose me telefon për të planifikuar datën tuaj.</p>
+          <div class="hero-actions">
             <a class="button button-primary" href="#reserve">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M8 2v4M16 2v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
               </svg>
-              <span data-i18n="hero.reserve">Reserve a table</span>
+              <span data-i18n="hero.reserve">Rezervo ose kontakto</span>
             </a>
             <a class="button button-secondary" href="#menu">
-              <span data-i18n="hero.menu">View menu</span>
+              <span data-i18n="hero.menu">Shiko menunë</span>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
             </a>
           </div>
         </div>
+        <!-- Pause control: moving content must be stoppable (WCAG 2.2.2). Shown only when the slideshow runs. -->
+        <button class="hero-pause" type="button" data-hero-pause aria-pressed="false" hidden>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z" /></svg>
+        </button>
       </section>
 
-      <!-- Food moments: visual editorial tiles inspired by modern restaurant sites. -->
-      <section class="food-moments" aria-label="Dining highlights">
+      <!-- Moments: three short editorial tiles. -->
+      <section class="food-moments" aria-label="Pëllumbat e Paqes">
         <article>
-          <span data-i18n="moments.share.label">Share</span>
-          <h2 data-i18n="moments.share.title">Small plates for the middle of the table.</h2>
+          <span data-i18n="moments.share.label">Dasma</span>
+          <h2 data-i18n="moments.share.title">Një ambient i ngrohtë për festa të paharrueshme.</h2>
         </article>
         <article>
-          <span data-i18n="moments.gather.label">Gather</span>
-          <h2 data-i18n="moments.gather.title">Slow dinners with the lights turned low.</h2>
+          <span data-i18n="moments.gather.label">Evente</span>
+          <h2 data-i18n="moments.gather.title">Festa private, mbrëmje familjare dhe momente të veçanta.</h2>
         </article>
         <article>
-          <span data-i18n="moments.toast.label">Toast</span>
-          <h2 data-i18n="moments.toast.title">Seasonal drinks, house spritzes, and bright pours.</h2>
+          <span data-i18n="moments.toast.label">Bar</span>
+          <h2 data-i18n="moments.toast.title">Pije, muzikë dhe mbrëmje të këndshme me të ftuarit tuaj.</h2>
         </article>
       </section>
 
-      <!-- Gallery: real venue photos from Pëllumbat e Paqes, showing event styling and table setups. -->
+      <!-- Gallery: real venue photos showing event styling and table setups. Click a photo to enlarge it. -->
       <section class="section gallery-section" aria-labelledby="gallery-title">
         <div class="section-heading">
           <p class="eyebrow" data-i18n="gallery.eyebrow">Galeria</p>
           <h2 id="gallery-title" data-i18n="gallery.title">Ambiente për çdo event</h2>
-          <p data-i18n="gallery.copy">
-            Shikoni disa nga dekorimet, tavolinat dhe sallat e përgatitura për dasma, fejesa, ditëlindje dhe evente
-            familjare.
-          </p>
+          <p data-i18n="gallery.copy">Shikoni disa nga dekorimet, tavolinat dhe sallat e përgatitura për dasma, fejesa, ditëlindje dhe evente familjare.</p>
         </div>
         <div class="gallery-grid">
           <figure class="gallery-large">
-            <img src="assets/venue/wedding-hall-blue.webp" alt="Wedding hall with blue tablecloths and a glowing forever sign." loading="lazy" width="800" height="600" />
+            <img src="/assets/venue/wedding-hall-blue.webp" alt="Sallë dasme me mbulesa blu dhe mbishkrim të ndriçuar." data-i18n-alt="gallery.alt.wedding" loading="lazy" decoding="async" width="689" height="862" />
             <figcaption data-i18n="gallery.wedding">Dasma</figcaption>
           </figure>
           <figure>
-            <img src="assets/venue/engagement-stage.webp" alt="Engagement stage with white flowers and illuminated ring sign." loading="lazy" width="800" height="600" />
+            <img src="/assets/venue/engagement-stage.webp" alt="Skenë fejese me lule të bardha dhe unazë të ndriçuar." data-i18n-alt="gallery.alt.engagement" loading="lazy" decoding="async" width="868" height="672" />
             <figcaption data-i18n="gallery.engagement">Fejesa</figcaption>
           </figure>
           <figure>
-            <img src="assets/venue/birthday-setup.webp" alt="Pink first birthday balloon display with butterflies." loading="lazy" width="800" height="600" />
+            <img src="/assets/venue/birthday-setup.webp" alt="Dekor me balona rozë dhe flutura për ditëlindjen e parë." data-i18n-alt="gallery.alt.birthday" loading="lazy" decoding="async" width="861" height="801" />
             <figcaption data-i18n="gallery.birthday">Ditëlindje</figcaption>
           </figure>
           <figure>
-            <img src="assets/venue/long-dining-table.webp" alt="Long dining table set with plates, drinks, flowers, and candles." loading="lazy" width="800" height="600" />
+            <img src="/assets/venue/long-dining-table.webp" alt="Tavolinë e gjatë me pjata, pije, lule dhe qirinj." data-i18n-alt="gallery.alt.dining" loading="lazy" decoding="async" width="869" height="452" />
             <figcaption data-i18n="gallery.dining">Tavolina festive</figcaption>
           </figure>
           <figure>
-            <img src="assets/venue/anniversary-setup.webp" alt="Sixtieth celebration setup with candelabra and balloon decor." loading="lazy" width="800" height="600" />
+            <img src="/assets/venue/anniversary-setup.webp" alt="Dekor për përvjetorin e 60-të me shandanë dhe balona." data-i18n-alt="gallery.alt.anniversary" loading="lazy" decoding="async" width="684" height="879" />
             <figcaption data-i18n="gallery.anniversary">Përvjetorë</figcaption>
           </figure>
         </div>
       </section>
 
-      <!-- Quick info: puts the practical details guests look for near the top of the page. -->
-      <section class="quick-info" aria-label="Restaurant highlights">
+      <!-- Quick info: the practical details guests look for first. -->
+      <section class="quick-info" aria-label="Pëllumbat e Paqes">
         <div>
-          <span data-i18n="quick.tonight">Tonight</span>
-          <strong data-i18n="quick.tonightValue">Wedding & Events</strong>
+          <span data-i18n="quick.services">Shërbime</span>
+          <strong data-i18n="quick.servicesValue">Dasma &amp; evente</strong>
         </div>
         <div>
-          <span data-i18n="quick.experience">Experience</span>
-          <strong data-i18n="quick.experienceValue" data-counter="19" data-counter-suffix=" years">19 years</strong>
+          <span data-i18n="quick.experience">Përvojë</span>
+          <strong data-i18n="quick.experienceValue" data-counter="19" data-counter-suffix-key="quick.experienceSuffix">19 vjet</strong>
         </div>
         <div>
-          <span data-i18n="quick.parking">Parking</span>
-          <strong data-i18n="quick.parkingValue">Free parking</strong>
+          <span data-i18n="quick.parking">Parkim</span>
+          <strong data-i18n="quick.parkingValue">Parkim falas</strong>
         </div>
         <div>
-          <span data-i18n="quick.address">Address</span>
+          <span data-i18n="quick.address">Adresa</span>
           <strong>Rruga e Arbërit 1</strong>
         </div>
       </section>
 
-      <!-- Menu: rendered from the server by script.js so admins can change items without editing HTML. -->
+      <!-- Menu: loaded from the database by script.js, so staff can change items from the admin page. -->
       <section class="section menu-section" id="menu" aria-labelledby="menu-title">
         <div class="section-heading">
-          <p class="eyebrow" data-i18n="menu.eyebrow">Current menu</p>
-          <h2 id="menu-title" data-i18n="menu.title">Menuja e restaurantit</h2>
-          <p data-i18n="menu.copy">
-            Menuja dhe cmimet finale do te shtohen sapo te jene gati. Per momentin mund te shikoni kategorite kryesore dhe te na kontaktoni per oferta per evente.
-          </p>
+          <p class="eyebrow" data-i18n="menu.eyebrow">Menuja</p>
+          <h2 id="menu-title" data-i18n="menu.title">Bari dhe menuja për evente</h2>
+          <p data-i18n="menu.copy">Çmimet e barit janë në lekë. Menutë për dasma dhe evente përgatiten sipas kërkesës: na kontaktoni për një ofertë.</p>
         </div>
-
-        <div class="menu-tabs" role="tablist" aria-label="Menu categories">
-          <button class="tab is-active" type="button" role="tab" aria-selected="true" data-menu-tab="small" data-i18n="menu.small">Small plates</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-menu-tab="mains" data-i18n="menu.mains">Mains</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-menu-tab="drinks" data-i18n="menu.drinks">Drinks</button>
+        <div class="menu-tabs" role="tablist" data-i18n-aria="menu.categories" aria-label="Kategoritë e menusë">
+          <button class="tab is-active" type="button" role="tab" id="menu-tab-drinks" aria-selected="true" aria-controls="menu-panel" data-menu-tab="drinks" data-i18n="menu.drinks">Pije</button>
+          <button class="tab" type="button" role="tab" id="menu-tab-small" aria-selected="false" aria-controls="menu-panel" tabindex="-1" data-menu-tab="small" data-i18n="menu.small">Antipasta</button>
+          <button class="tab" type="button" role="tab" id="menu-tab-mains" aria-selected="false" aria-controls="menu-panel" tabindex="-1" data-menu-tab="mains" data-i18n="menu.mains">Pjata kryesore</button>
         </div>
-
-        <div class="menu-list" data-menu-list>
-          <p class="empty-state" data-i18n="menu.loading">Loading today&apos;s menu...</p>
+        <div class="menu-list" id="menu-panel" role="tabpanel" aria-labelledby="menu-tab-drinks" tabindex="0" data-menu-list>
+          <p class="empty-state" data-i18n="menu.loading">Duke ngarkuar menunë...</p>
         </div>
       </section>
 
-      <!-- Events: a conversion section for private dinners and larger celebrations. -->
+      <!-- Events: the main business. Two ways in: the request form or WhatsApp. -->
       <section class="events-section" id="events" aria-labelledby="events-title">
         <div>
-          <p class="eyebrow" data-i18n="events.eyebrow">Private events</p>
-          <h2 id="events-title" data-i18n="events.title">A back room for birthdays, rehearsal dinners, and long tables.</h2>
+          <p class="eyebrow" data-i18n="events.eyebrow">Dasma &amp; evente</p>
+          <h2 id="events-title" data-i18n="events.title">Një vend për dasma, festa familjare dhe mbrëmje të veçanta.</h2>
         </div>
         <div class="events-copy">
-          <p data-i18n="events.copy">
-            The private dining room seats up to 28 guests with a family-style menu, optional wine pairings, and
-            space for flowers, cake, and a little speech that gets everyone misty.
-          </p>
-          <a class="button button-primary" href="https://wa.me/355686264646?text=Pershendetje%2C%20dua%20te%20pyes%20per%20nje%20event." target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m4 4 8 8 8-8M4 4h16v16H4V4Z" />
-            </svg>
-            <span data-i18n="events.cta">Ask about events</span>
-          </a>
+          <p data-i18n="events.copy">Me përvojë 19-vjeçare, Pëllumbat e Paqes bashkon restorantin, barin dhe atmosferën festive në një vend. Salla kryesore pret deri në 350 mysafirë. Na dërgoni një kërkesë ose na shkruani në WhatsApp për disponueshmërinë.</p>
+          <div class="events-actions">
+            <a class="button button-primary" href="#reserve" data-book-kind="event">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 2v4M16 2v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
+              </svg>
+              <span data-i18n="events.request">Dërgo kërkesë për event</span>
+            </a>
+            <a class="button button-secondary" href="https://wa.me/355686264646?text=P%C3%ABrsh%C3%ABndetje%2C%20dua%20t%C3%AB%20pyes%20p%C3%ABr%20nj%C3%AB%20event." target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m4 4 8 8 8-8M4 4h16v16H4V4Z" />
+              </svg>
+              <span data-i18n="events.cta">Shkruaj në WhatsApp</span>
+            </a>
+          </div>
         </div>
       </section>
 
-      <!-- Testimonials: social proof from past guests. Placeholder quotes for now — replace via admin or seed later. -->
-      <section class="testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
-        <div class="section-heading">
-          <p class="eyebrow" data-i18n="testimonials.eyebrow">Vlerësime</p>
-          <h2 id="testimonials-title" data-i18n="testimonials.title">Çfarë thonë mysafirët tanë</h2>
-        </div>
-        <div class="testimonial-grid">
-          <article class="testimonial">
-            <p class="testimonial-quote" data-i18n="testimonials.q1">
-              Eventi i fejesës u organizua në mënyrë të përkryer. Stafi shumë i kujdesshëm dhe ambienti tepër mikpritës. E rekomandojmë me gjithë zemër.
-            </p>
-            <footer>
-              <strong data-i18n="testimonials.q1.name">Ana & Bekim</strong>
-              <span data-i18n="testimonials.q1.role">Fejesë, Maj 2025</span>
-            </footer>
-          </article>
-          <article class="testimonial">
-            <p class="testimonial-quote" data-i18n="testimonials.q2">
-              Festuam 60-vjetorin e martesës këtu dhe nuk mund të zgjidhnim më mirë. Salla u dekorua mrekullueshëm dhe kuzhina ishte e shkëlqyer.
-            </p>
-            <footer>
-              <strong data-i18n="testimonials.q2.name">Familja Hoxha</strong>
-              <span data-i18n="testimonials.q2.role">Përvjetor 60-vjeçar</span>
-            </footer>
-          </article>
-          <article class="testimonial">
-            <p class="testimonial-quote" data-i18n="testimonials.q3">
-              Kemi organizuar disa ditëlindje familjare në Pëllumbat e Paqes. Çdo herë komunikim i shpejtë dhe ekzekutim profesional. Faleminderit ekipi!
-            </p>
-            <footer>
-              <strong data-i18n="testimonials.q3.name">Klejdi M.</strong>
-              <span data-i18n="testimonials.q3.role">Ditëlindje familjare</span>
-            </footer>
-          </article>
+      <!-- Reviews: points guests to real, public reviews instead of quotes written on the site. -->
+      <section class="reviews-section" id="reviews" aria-labelledby="reviews-title">
+        <div class="reviews-card">
+          <p class="eyebrow" data-i18n="reviews.eyebrow">Vlerësime</p>
+          <h2 id="reviews-title" data-i18n="reviews.title">Keni festuar me ne?</h2>
+          <p data-i18n="reviews.copy">Lexoni çfarë thonë mysafirët në Google ose ndani përvojën tuaj. Në Instagram gjeni foto nga eventet tona të fundit.</p>
+          <div class="reviews-actions">
+            <a class="button button-primary" href="https://www.google.com/maps/search/?api=1&amp;query=P%C3%ABllumbat%20e%20Paqes%2C%20Rruga%20e%20Arb%C3%ABrit%201%2C%20Tiran%C3%AB%2C%20Albania" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" />
+              </svg>
+              <span data-i18n="reviews.google">Vlerësimet në Google</span>
+            </a>
+            <a class="button button-secondary" href="https://www.instagram.com/pellumbatepaqes/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
+                <circle cx="12" cy="12" r="4" />
+              </svg>
+              <span data-i18n="reviews.instagram">Na ndiqni në Instagram</span>
+            </a>
+          </div>
         </div>
       </section>
 
-      <!-- Story: brand-building content that explains the restaurant's personality and values. -->
+      <!-- Story: who the venue is and what makes it easy to celebrate there. -->
       <section class="feature-band" id="story" aria-labelledby="story-title">
         <div class="feature-copy">
-          <p class="eyebrow" data-i18n="story.eyebrow">Our table</p>
-          <h2 id="story-title" data-i18n="story.title">Built for family nights, date nights, and the regulars who become both.</h2>
-          <p data-i18n="story.copy">
-            Pëllumbat e Paqes organizon dasma, evente, bar dhe restaurant. Kontaktoni ekipin për të planifikuar
-            datën, tavolinën ose eventin tuaj.
-          </p>
+          <p class="eyebrow" data-i18n="story.eyebrow">Rreth nesh</p>
+          <h2 id="story-title" data-i18n="story.title">Dasma, evente, bar dhe restorant në një ambient mikpritës.</h2>
+          <p data-i18n="story.copy">Prej 19 vitesh, Pëllumbat e Paqes mirëpret dasma, fejesa, ditëlindje dhe festa familjare në Tiranë, si dhe mysafirët e barit dhe restorantit. Na kontaktoni për të planifikuar datën, tavolinën ose eventin tuaj.</p>
         </div>
-        <div class="feature-grid" aria-label="Restaurant details">
+        <div class="feature-grid">
           <article>
-            <span>01</span>
-            <h3 data-i18n="story.card1.title">Market-driven</h3>
-            <p data-i18n="story.card1.copy">Produce leads the menu, with specials changing as the best ingredients arrive.</p>
+            <span aria-hidden="true">01</span>
+            <h3 data-i18n="story.card1.title">Dasma</h3>
+            <p data-i18n="story.card1.copy">Një ambient për çifte, familje, fotografi, darkë dhe festë.</p>
           </article>
           <article>
-            <span>02</span>
-            <h3 data-i18n="story.card2.title">Handmade daily</h3>
-            <p data-i18n="story.card2.copy">Pasta, breads, sauces, and desserts are made in house with a calm kind of care.</p>
+            <span aria-hidden="true">02</span>
+            <h3 data-i18n="story.card2.title">Përvojë 19-vjeçare</h3>
+            <p data-i18n="story.card2.copy">Mikpritje dhe organizim eventesh të ndërtuara me vite punë dhe kujdes.</p>
           </article>
           <article>
-            <span>03</span>
-            <h3 data-i18n="story.card3.title">Private dinners</h3>
-            <p data-i18n="story.card3.copy">Host birthdays, rehearsal dinners, and family celebrations in the back dining room.</p>
+            <span aria-hidden="true">03</span>
+            <h3 data-i18n="story.card3.title">Parkim falas</h3>
+            <p data-i18n="story.card3.copy">Me parkim falas për mysafirët, vizita bëhet më e lehtë për familje dhe grupe.</p>
           </article>
         </div>
       </section>
 
-      <!-- Visit: hours, address, and contact actions grouped for fast scanning. -->
+      <!-- Visit: services, address, contact actions and a map that loads only on request. -->
       <section class="section visit-section" id="visit" aria-labelledby="visit-title">
         <div class="section-heading">
-          <p class="eyebrow" data-i18n="visit.eyebrow">Plan a visit</p>
-          <h2 id="visit-title" data-i18n="visit.title">Hours and location</h2>
+          <p class="eyebrow" data-i18n="visit.eyebrow">Kontakt</p>
+          <h2 id="visit-title" data-i18n="visit.title">Shërbimet dhe kontakti</h2>
         </div>
-
         <div class="visit-layout">
           <div class="hours-panel">
             <dl>
               <div>
-                <dt data-i18n="visit.wedThu">Dasma</dt>
+                <dt data-i18n="visit.weddings">Dasma</dt>
                 <dd data-i18n="visit.byReservation">Me rezervim</dd>
               </div>
               <div>
-                <dt data-i18n="visit.friSat">Evente</dt>
+                <dt data-i18n="visit.events">Evente</dt>
                 <dd data-i18n="visit.byReservation">Me rezervim</dd>
               </div>
               <div>
-                <dt data-i18n="visit.sun">Bar</dt>
+                <dt data-i18n="visit.bar">Bar</dt>
                 <dd data-i18n="visit.contactForHours">Kontaktoni për orarin</dd>
               </div>
             </dl>
           </div>
           <div class="location-panel">
-            <h3 data-i18n="visit.contactTitle">Kontakt & WhatsApp</h3>
-            <p data-i18n="visit.copy">Pellumbat e Paqes ndodhet ne Rruga e Arberit 1, Tirane, Albania. Ambienti ofron parking falas. Per dasma, evente, bar ose restaurant, telefononi ose shkruani ne WhatsApp: +355 686264646.</p>
+            <h3 data-i18n="visit.contactTitle">Kontakt &amp; WhatsApp</h3>
+            <p data-i18n="visit.copy">Pëllumbat e Paqes ndodhet në Rrugën e Arbërit 1, Tiranë. Ambienti ofron parkim falas. Për dasma, evente, bar ose restorant, na telefononi ose na shkruani në WhatsApp: +355 686264646.</p>
             <div class="contact-row">
-              <a href="https://www.google.com/maps/search/?api=1&query=P%C3%ABllumbat%20e%20Paqes%2C%20Rruga%20e%20Arb%C3%ABrit%201%2C%20Tiran%C3%AB%2C%20Albania" target="_blank" rel="noreferrer">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=P%C3%ABllumbat%20e%20Paqes%2C%20Rruga%20e%20Arb%C3%ABrit%201%2C%20Tiran%C3%AB%2C%20Albania" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 21s7-5.4 7-12a7 7 0 1 0-14 0c0 6.6 7 12 7 12Z" />
                   <path d="M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
@@ -371,18 +367,29 @@
                 </svg>
                 +355 686264646
               </a>
-              <a href="https://wa.me/355686264646" target="_blank" rel="noreferrer">
+              <a href="https://wa.me/355686264646" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m4 4 8 8 8-8M4 4h16v16H4V4Z" />
                 </svg>
                 WhatsApp
               </a>
             </div>
+            <!-- Map: a Google Maps embed sets Google cookies, so it only loads when the visitor asks for it. -->
+            <div class="map-embed" data-map>
+              <button class="button button-secondary map-load" type="button" data-map-load>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Z" />
+                  <path d="M9 4v13.5M15 6.5V20" />
+                </svg>
+                <span data-i18n="visit.showMap">Shfaq hartën</span>
+              </button>
+              <p class="map-note" data-i18n="visit.mapNote">Harta hapet nga Google Maps vetëm pasi të klikoni.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- FAQ: native <details> accordion. No JS needed — the browser handles open/close, keyboard, and screen-reader support. -->
+      <!-- FAQ: native <details> accordion. The browser handles open/close, keyboard and screen readers. -->
       <section class="faq-section" id="faq" aria-labelledby="faq-title">
         <div class="section-heading">
           <p class="eyebrow" data-i18n="faq.eyebrow">Pyetjet më të shpeshta</p>
@@ -394,164 +401,188 @@
             <p data-i18n="faq.a1">Salla kryesore mban deri në 350 mysafirë për dasma dhe evente të mëdha. Për grupe më të vogla mund të organizojmë seksione më intime.</p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q2">A ofron ambienti parking?</summary>
-            <p data-i18n="faq.a2">Po — kemi parking falas për të gjithë mysafirët, me hyrje direkt nga rruga kryesore. Stafi ndihmon për të orientuar makinat gjatë eventeve të mëdha.</p>
+            <summary data-i18n="faq.q2">A ofron ambienti parkim?</summary>
+            <p data-i18n="faq.a2">Po, kemi parkim falas për të gjithë mysafirët, me hyrje direkt nga rruga kryesore. Stafi ndihmon për të orientuar makinat gjatë eventeve të mëdha.</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="faq.q3">A merreni edhe me kuzhinën?</summary>
             <p data-i18n="faq.a3">Po. Ofrojmë menu të plota për dasma, fejesa dhe ditëlindje, të personalizueshme sipas dëshirës dhe numrit të mysafirëve. Detajet i konfirmojmë gjatë takimit paraprak.</p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q4">Sa para një ngjarje duhet ta rezervoj datën?</summary>
-            <p data-i18n="faq.a4">Për dasma rekomandohet të rezervoni 3–6 muaj para datës. Për evente më të vogla, 3–4 javë mjafton në shumicën e rasteve.</p>
+            <summary data-i18n="faq.q4">Sa kohë përpara duhet ta rezervoj datën?</summary>
+            <p data-i18n="faq.a4">Për dasma rekomandohet të rezervoni 3–6 muaj para datës. Për evente më të vogla, 3–4 javë mjaftojnë në shumicën e rasteve.</p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q5">A mund të sjellim dekorime tonat?</summary>
-            <p data-i18n="faq.a5">Sigurisht. Mund të bashkëpunojmë me dekoratorë të jashtëm, ose të ofrojmë vetë dekorimet tradicionale të sallës. Diskutojmë opsionet gjatë takimit.</p>
+            <summary data-i18n="faq.q5">A mund të sjellim dekorimet tona?</summary>
+            <p data-i18n="faq.a5">Sigurisht. Mund të bashkëpunojmë me dekoratorë të jashtëm, ose të ofrojmë vetë dekorimet tradicionale të sallës. Opsionet i diskutojmë gjatë takimit.</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="faq.q6">Si bëhet pagesa dhe çfarë politike anulimi keni?</summary>
-            <p data-i18n="faq.a6">Konfirmimi i datës kërkon një paradhënie. Politika e anulimit varet nga afati i njoftimit dhe lloji i eventit — detajet specifikohen në marrëveshje.</p>
+            <p data-i18n="faq.a6">Konfirmimi i datës kërkon një paradhënie. Politika e anulimit varet nga afati i njoftimit dhe lloji i eventit; detajet specifikohen në marrëveshje.</p>
           </details>
         </div>
       </section>
 
-      <!-- Reservation form: submits to the Node API and saves requests to local JSON storage. -->
+      <!-- Reservations: one form for wedding/event enquiries and table bookings, plus the cancel form. -->
       <section class="reserve-section" id="reserve" aria-labelledby="reserve-title">
         <div class="reserve-copy">
-          <p class="eyebrow" data-i18n="reserve.eyebrow">Reservations</p>
-          <h2 id="reserve-title" data-i18n="reserve.title">Save a table</h2>
-          <p data-i18n="reserve.copy">
-            For parties of seven or more, private events, or accessibility requests, call the restaurant and the team
-            will help you find the right setup.
-          </p>
+          <p class="eyebrow" data-i18n="reserve.eyebrow">Rezervime</p>
+          <h2 id="reserve-title" data-i18n="reserve.title">Kërko rezervim</h2>
+          <p data-i18n="reserve.copy">Për dasma dhe evente, dërgoni kërkesën këtu dhe ekipi do t'ju telefonojë për datën, menunë dhe detajet. Për tavolina në bar ose restorant, zgjidhni «Tavolinë» ose na shkruani direkt në WhatsApp.</p>
         </div>
-
         <form class="reserve-form" data-reserve-form>
+          <fieldset class="kind-switch form-wide">
+            <legend data-i18n="form.kind">Çfarë doni të rezervoni?</legend>
+            <label class="kind-option">
+              <input type="radio" name="kind" value="event" checked data-kind-input />
+              <span data-i18n="form.kindEvent">Dasmë ose event</span>
+            </label>
+            <label class="kind-option">
+              <input type="radio" name="kind" value="table" data-kind-input />
+              <span data-i18n="form.kindTable">Tavolinë</span>
+            </label>
+          </fieldset>
           <label>
-            <span data-i18n="form.name">Name</span>
-            <input type="text" name="name" autocomplete="name" required />
+            <span data-i18n="form.name">Emri</span>
+            <input type="text" name="name" autocomplete="name" maxlength="100" required />
           </label>
           <label>
-            <span data-i18n="form.email">Email</span>
-            <input type="email" name="email" autocomplete="email" required />
+            <span data-i18n="form.email">Email-i</span>
+            <input type="email" name="email" autocomplete="email" maxlength="254" required />
           </label>
           <label>
-            <span data-i18n="form.date">Date</span>
+            <span data-i18n="form.phone">Telefoni</span>
+            <input type="tel" name="phone" autocomplete="tel" maxlength="40" required data-phone-input />
+          </label>
+          <label>
+            <span data-i18n="form.date">Data</span>
             <input type="date" name="date" required data-reserve-date />
           </label>
-          <label>
-            <span data-i18n="form.time">Time</span>
-            <select name="time" required data-time-select>
-              <option value="" data-i18n="form.select">Select</option>
-              <option value="17:00">5:00 PM</option>
-              <option value="17:30">5:30 PM</option>
-              <option value="18:00">6:00 PM</option>
-              <option value="18:30">6:30 PM</option>
-              <option value="19:00">7:00 PM</option>
-              <option value="19:30">7:30 PM</option>
-              <option value="20:00">8:00 PM</option>
-              <option value="20:30">8:30 PM</option>
-              <option value="21:00">9:00 PM</option>
+          <label data-kind-field="event">
+            <span data-i18n="form.eventType">Lloji i eventit</span>
+            <select name="eventType" required>
+              <option value="" data-i18n="form.select">Zgjidh</option>
+              <option value="wedding" data-i18n="eventType.wedding">Dasmë</option>
+              <option value="engagement" data-i18n="eventType.engagement">Fejesë</option>
+              <option value="birthday" data-i18n="eventType.birthday">Ditëlindje</option>
+              <option value="anniversary" data-i18n="eventType.anniversary">Përvjetor</option>
+              <option value="private" data-i18n="eventType.private">Festë private ose familjare</option>
+              <option value="corporate" data-i18n="eventType.corporate">Event biznesi</option>
+              <option value="other" data-i18n="eventType.other">Tjetër</option>
             </select>
           </label>
-          <label>
-            <span data-i18n="form.party">Party size</span>
-            <select name="party" required>
-              <option value="" data-i18n="form.select">Select</option>
-              <option value="2 guests" data-i18n="form.guests2">2 guests</option>
-              <option value="3 guests" data-i18n="form.guests3">3 guests</option>
-              <option value="4 guests" data-i18n="form.guests4">4 guests</option>
-              <option value="5 guests" data-i18n="form.guests5">5 guests</option>
-              <option value="6 guests" data-i18n="form.guests6">6 guests</option>
-              <option value="7+ guests" data-i18n="form.guests7">7+ guests</option>
+          <label data-kind-field="event">
+            <span data-i18n="form.guests">Numri i të ftuarve</span>
+            <input type="number" name="guests" min="1" max="1000" step="1" inputmode="numeric" required placeholder="p.sh. 150" data-i18n-placeholder="form.guestsPlaceholder" />
+          </label>
+          <label data-kind-field="table" hidden>
+            <span data-i18n="form.time">Ora</span>
+            <select name="time" required disabled data-time-select>
+              <option value="" data-i18n="form.select">Zgjidh</option>
+              <option value="17:00">17:00</option>
+              <option value="17:30">17:30</option>
+              <option value="18:00">18:00</option>
+              <option value="18:30">18:30</option>
+              <option value="19:00">19:00</option>
+              <option value="19:30">19:30</option>
+              <option value="20:00">20:00</option>
+              <option value="20:30">20:30</option>
+              <option value="21:00">21:00</option>
             </select>
           </label>
-          <label>
-            <span data-i18n="form.phone">Phone</span>
-            <input type="tel" name="phone" autocomplete="tel" />
+          <label data-kind-field="table" hidden>
+            <span data-i18n="form.party">Numri i personave</span>
+            <select name="party" required disabled>
+              <option value="" data-i18n="form.select">Zgjidh</option>
+              <option value="2 guests" data-i18n="party.2">2 persona</option>
+              <option value="3 guests" data-i18n="party.3">3 persona</option>
+              <option value="4 guests" data-i18n="party.4">4 persona</option>
+              <option value="5 guests" data-i18n="party.5">5 persona</option>
+              <option value="6 guests" data-i18n="party.6">6 persona</option>
+              <option value="7+ guests" data-i18n="party.7">7+ persona</option>
+            </select>
           </label>
           <label class="form-wide">
-            <span data-i18n="form.notes">Notes</span>
-            <textarea name="notes" rows="4" placeholder="Occasion, accessibility request, patio preference" data-i18n-placeholder="form.notesPlaceholder"></textarea>
+            <span data-i18n="form.notes">Shënime</span>
+            <textarea name="notes" rows="4" maxlength="1000" placeholder="Data alternative, menuja, dekori, pyetje..." data-notes-input></textarea>
           </label>
           <div class="form-wide cf-turnstile" data-sitekey="0x4AAAAAADLAYG6Z4AuaIHvs" data-theme="light" data-size="flexible"></div>
+          <p class="form-wide form-consent">
+            <span data-i18n="form.consent">Duke dërguar kërkesën, pranoni që t'i përdorim këto të dhëna vetëm për t'ju kontaktuar për të.</span>
+            <a href="/privacy" data-i18n="form.privacyLink">Politika e privatësisë</a>
+          </p>
           <button class="button button-primary" type="submit">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20 6 9 17l-5-5" />
             </svg>
-            <span data-i18n="form.submit">Request reservation</span>
+            <span data-i18n="form.submit">Dërgo kërkesën</span>
           </button>
-          <p class="form-note" data-form-note aria-live="polite"></p>
+          <p class="form-note" data-form-note role="status" aria-live="polite"></p>
         </form>
 
-        <!-- Toggle: keeps the cancel form out of the way for the 99% of visitors who are booking, not canceling. -->
+        <!-- Toggle: keeps the cancel form out of the way for visitors who are booking, not canceling. -->
         <button class="cancel-toggle" type="button" data-cancel-toggle aria-expanded="false" aria-controls="cancel-form">
-          <span data-i18n="cancel.toggle">Need to cancel an existing reservation?</span>
+          <span data-i18n="cancel.toggle">Doni të anuloni një kërkesë ekzistuese?</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 9l6 6 6-6" />
           </svg>
         </button>
-
         <form id="cancel-form" class="reserve-form cancel-form" data-cancel-form hidden>
           <div class="form-wide">
-            <p class="eyebrow" data-i18n="cancel.eyebrow">Cancel request</p>
-            <h3 data-i18n="cancel.title">Need to cancel?</h3>
-            <p data-i18n="cancel.copy">
-              Use the email and cancellation code from your request. Wedding and event cancellations are still reviewed
-              by the team.
-            </p>
+            <p class="eyebrow" data-i18n="cancel.eyebrow">Anulim</p>
+            <h3 data-i18n="cancel.title">Doni ta anuloni kërkesën?</h3>
+            <p data-i18n="cancel.copy">Përdorni email-in dhe kodin e anulimit nga kërkesa juaj. Për dasma dhe evente, ekipi do t'ju kontaktojë për detajet.</p>
           </div>
           <label>
-            <span data-i18n="form.email">Email</span>
-            <input type="email" name="email" autocomplete="email" required />
+            <span data-i18n="form.email">Email-i</span>
+            <input type="email" name="email" autocomplete="email" maxlength="254" required />
           </label>
           <label>
-            <span data-i18n="cancel.code">Cancellation code</span>
-            <input type="text" name="cancellationCode" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" required />
+            <span data-i18n="cancel.code">Kodi i anulimit</span>
+            <input type="text" name="cancellationCode" maxlength="16" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" required />
           </label>
           <button class="button button-secondary cancel-button" type="submit">
-            <span data-i18n="cancel.submit">Cancel request</span>
+            <span data-i18n="cancel.submit">Anulo kërkesën</span>
           </button>
-          <p class="form-note" data-cancel-note aria-live="polite"></p>
+          <p class="form-note" data-cancel-note role="status" aria-live="polite"></p>
         </form>
       </section>
     </main>
 
-    <!-- Scroll-to-top button: appears after scrolling, returns user to the hero with a smooth animation. -->
-    <button class="scroll-top" type="button" aria-label="Scroll to top" data-scroll-top hidden>
+    <!-- Scroll-to-top button: appears after scrolling and returns to the top. -->
+    <button class="scroll-top" type="button" data-scroll-top data-i18n-aria="scrollTop" aria-label="Kthehu lart" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 19V5M5 12l7-7 7 7" />
       </svg>
     </button>
 
-    <!-- Lightbox overlay: filled by JS when a gallery image is clicked. -->
-    <div class="lightbox" data-lightbox hidden>
-      <button class="lightbox-close" type="button" aria-label="Close image" data-lightbox-close>&times;</button>
+    <!-- Lightbox: shows a gallery photo full size. Escape, the close button or a click outside closes it. -->
+    <div class="lightbox" role="dialog" aria-modal="true" data-i18n-aria="lightbox.label" aria-label="Foto e zmadhuar" data-lightbox hidden>
+      <button class="lightbox-close" type="button" data-i18n-aria="lightbox.close" aria-label="Mbyll foton" data-lightbox-close>&times;</button>
       <img alt="" data-lightbox-img />
       <p class="lightbox-caption" data-lightbox-caption></p>
     </div>
 
-    <!-- Mobile-only sticky CTA: keeps the most important action thumb-friendly on phones. -->
+    <!-- Mobile-only sticky call to action: keeps the main action within thumb reach. -->
     <a class="mobile-reserve-bar" href="#reserve">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M8 2v4M16 2v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
       </svg>
-      <span data-i18n="hero.reserve">Reserve a table</span>
+      <span data-i18n="hero.reserve">Rezervo ose kontakto</span>
     </a>
 
     <footer class="site-footer">
       <p>Pëllumbat e Paqes</p>
-      <ul class="footer-socials" aria-label="Contact and social">
+      <ul class="footer-socials" data-i18n-aria="footer.socials" aria-label="Kontakt dhe rrjete sociale">
         <li>
-          <a href="https://wa.me/355686264646" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+          <a href="https://wa.me/355686264646" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.5 3.5A11 11 0 0 0 3.6 17l-1.6 5 5.1-1.6A11 11 0 1 0 20.5 3.5Zm-8.5 17.4a9 9 0 0 1-4.6-1.3l-.3-.2-3 .9.9-3-.2-.3a9 9 0 1 1 7.2 3.9Zm5-6.7c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-1.8-.9-2.9-1.6-4.1-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.1-1.3 0-.1-.2-.2-.5-.3Z" />
             </svg>
           </a>
         </li>
         <li>
-          <a href="https://www.instagram.com/pellumbatepaqes/" target="_blank" rel="noreferrer" aria-label="Instagram">
+          <a href="https://www.instagram.com/pellumbatepaqes/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
               <circle cx="12" cy="12" r="4" />
@@ -560,19 +591,14 @@
           </a>
         </li>
         <li>
-          <a href="tel:+355686264646" aria-label="Phone">
+          <a href="tel:+355686264646" data-i18n-aria="footer.phone" aria-label="Telefono">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.7.6 2.5a2 2 0 0 1-.5 2.1L8 9.5a16 16 0 0 0 6.5 6.5l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.6.5 2.5.6A2 2 0 0 1 22 16.9Z" />
             </svg>
           </a>
         </li>
         <li>
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=P%C3%ABllumbat%20e%20Paqes%2C%20Rruga%20e%20Arb%C3%ABrit%201%2C%20Tiran%C3%AB%2C%20Albania"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Maps"
-          >
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=P%C3%ABllumbat%20e%20Paqes%2C%20Rruga%20e%20Arb%C3%ABrit%201%2C%20Tiran%C3%AB%2C%20Albania" target="_blank" rel="noopener noreferrer" data-i18n-aria="footer.maps" aria-label="Harta">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 21s7-5.4 7-12a7 7 0 1 0-14 0c0 6.6 7 12 7 12Z" />
               <path d="M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
@@ -580,12 +606,18 @@
           </a>
         </li>
       </ul>
-      <p><a href="admin.html" data-i18n="footer.admin">Admin</a></p>
+      <p class="footer-legal">
+        © <span data-year>2026</span> Pëllumbat e Paqes ·
+        <a href="/privacy" data-i18n="footer.privacy">Privatësia</a>
+      </p>
     </footer>
 
-    <script src="script.js"></script>
-
-    <!-- Cloudflare Web Analytics: privacy-first, cookieless visitor counts. Token is a public site ID, not a secret. -->
+    <script src="/i18n.js"></script>
+    <script src="/script.js"></script>
+    <!-- Cloudflare Turnstile: privacy-friendly bot check for the reservation form. Rendered by script.js
+         (render=explicit), so it must load after script.js has defined onTurnstileLoad. -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=onTurnstileLoad" async defer></script>
+    <!-- Cloudflare Web Analytics: privacy-first, cookieless visitor counts. The token is a public site id, not a secret. -->
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b443d7791fab43d097d2db578c8dc20d"}'></script>
   </body>
 </html>

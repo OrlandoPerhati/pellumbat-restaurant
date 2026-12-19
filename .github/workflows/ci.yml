@@ -1,0 +1,37 @@
+name: Checks
+
+# Runs the syntax check, the tests and the translation check on every push and pull request,
+# so a broken change shows up in GitHub before it is deployed.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["22", "24"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Syntax check
+        run: npm run check
+
+      - name: Tests
+        run: npm test
+
+      - name: Albanian text in index.html matches i18n.js
+        run: npm run i18n -- --check

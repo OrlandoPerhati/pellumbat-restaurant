@@ -1,104 +1,89 @@
-# Pellumbat e Paqes Website
+# Pëllumbat e Paqes — website
 
-A functional wedding, events, bar, and restaurant website with a small Node server, admin page, bilingual Albanian/English UI, reservation requests, customer cancellation codes, and editable menu data.
+Website for Pëllumbat e Paqes, a wedding, events, bar and restaurant venue in Tirana
+(Rruga e Arbërit 1). Albanian by default, with an English switch.
 
-## Run Locally
+**Visitors** see a photo slideshow and gallery, the bar menu (loaded from the database), and one
+booking form for two kinds of request:
+- wedding and event enquiries (event type, guest count, phone)
+- table bookings, with live seats per time slot
 
-Open this folder in Visual Studio Code:
+Visitors can also cancel a request with its code. The page also has FAQs, contact details, and a
+Google map that loads only if they click.
+
+**Staff** use `/admin` to:
+- review requests in a list or calendar
+- filter them by status, type and date
+- edit a request, change its status (and email the guest), or send a ready-made WhatsApp message
+- export requests to CSV
+- manage the menu: add, edit, hide, reorder and delete items
+
+**Hosting** is all on Cloudflare's free tier: Pages for the files in `public/`, Pages Functions for
+the API in `functions/`, and a D1 database. Bookings are protected by Cloudflare Turnstile, emails
+are sent through Resend, and visits are counted with Cloudflare Web Analytics (no cookies).
+
+## Project layout
 
 ```text
-C:\Users\orlan\OneDrive\Documents\New project\restaurant-website
+public/        Everything visitors download: pages, styles.css, script.js, i18n.js (texts), admin.*,
+               privacy.html, images, fonts, and _headers (security headers)
+functions/     The API (/api/*). One file per route; _shared.js, _auth.js and _email.js are helpers
+migrations/    Database changes, applied in order by Wrangler (never edit one that is live: add a new file)
+seed.sql       The starting menu
+assets-src/    Original photos (not deployed). `npm run images` builds the web versions
+scripts/       Helpers: images, translations, custom domain, backups, syntax check
+tests/         Automated tests (node --test) that run the real API code and migrations
 ```
 
-Then run:
+## Run it locally
 
-```bash
-npm start
-```
-
-Visit:
-
-- Website: `http://127.0.0.1:8000/`
-- Admin: `http://127.0.0.1:8000/admin.html`
-- Health check: `http://127.0.0.1:8000/api/health`
-
-If port 8000 is busy:
+You need Node.js 22.13 or newer.
 
 ```powershell
-$env:PORT=8001; npm start
+npm install
+Copy-Item .dev.vars.example .dev.vars
 ```
 
-## Admin
-
-For local learning only, the admin password is:
-
-```text
-admin
-```
-
-Before deployment, set a real password with an environment variable. In production mode, the server will refuse to start if the password is still `admin`.
+Open `.dev.vars` and set `ADMIN_PASSWORD`. Then create the local database (first time only):
 
 ```powershell
-$env:ADMIN_PASSWORD="your-strong-password"; npm start
+npm run db:migrate:local
+npm run db:seed:local
 ```
 
-The admin page can:
+Start the site:
 
-- View and filter reservations.
-- Update reservation status.
-- Mark reservations as canceled.
-- Permanently delete reservations with a themed in-page confirmation modal.
-- Add menu items.
-- Toggle menu items on or off.
-- Delete menu items.
-
-Refreshing or closing the admin tab logs you out because the admin session is stored only in page memory.
-
-## Current Content Status
-
-The site now includes:
-
-- Wedding, events, bar, and restaurant positioning.
-- Contact and WhatsApp: `+355 686264646`.
-- Address: `Pellumbat e Paqes, Rruga e Arberit 1, Tirane, Albania`.
-- 19 years of experience.
-- Free parking.
-- Temporary menu placeholders until the real menu and prices are ready.
-
-## Deployment Prep
-
-Use these environment variables on the hosting provider:
-
-```text
-NODE_ENV=production
-HOST=0.0.0.0
-PORT=<provided-by-host>
-ADMIN_PASSWORD=<strong-private-password>
-DATA_DIR=<optional-persistent-folder>
+```powershell
+npm run dev
 ```
 
-`DATA_DIR` is optional locally, but important on many hosts. If the host's filesystem resets on every deploy, reservations saved to JSON will disappear unless `DATA_DIR` points to persistent storage.
+- Website: http://localhost:8788
+- Admin: http://localhost:8788/admin
 
-## Recommended Hosts
+On localhost, the Turnstile check is skipped. Without `RESEND_API_KEY`, no emails are sent.
 
-Good beginner-friendly options:
+## Everyday tasks
 
-- Render: simple Node web service, supports persistent disks on paid plans.
-- Railway: quick Node deploys, easy environment variables.
-- VPS: most control, more setup work.
+| Task | How |
+| --- | --- |
+| Change a text | Edit `public/i18n.js` (both languages), then run `npm run i18n` to copy the Albanian text into `index.html` |
+| Change the menu | `/admin` → Menu. Items with the same sub-category (Kafeteri, Birrë…) are shown together |
+| Add or replace a photo | Put the original in `assets-src/venue/`, run `npm run images`, then use `/assets/venue/<name>.webp` |
+| Banner for a drinks sub-category | Name the photo after the sub-category, e.g. "Pije Vendi" → `assets-src/categories/pije-vendi.jpg`, then run `npm run images` |
+| Use your own domain | `npm run set-domain -- your-domain.al`, then deploy (details in DEPLOY.md) |
+| Check everything | `npm run check` (syntax) and `npm test` (tests) |
 
-For Vercel-style static hosting, this project would need changes because it uses a long-running Node server and local JSON files.
+`npm run deploy` runs the check and the tests first and stops if either fails. Before deploying,
+apply any new database migrations with `npm run db:migrate:remote`. See [DEPLOY.md](DEPLOY.md).
 
-## Database
+## Still needed from the venue
 
-The current JSON storage is fine while you are learning and collecting final content. For a real public site, move reservations and menu data to SQLite, Supabase, Postgres, Firebase, or another database before relying on it for important customer bookings.
-
-## Checks
-
-Run:
-
-```bash
-npm run check
-```
-
-That checks the syntax of the server, public JavaScript, and admin JavaScript.
+- **Opening hours** for the bar and restaurant. The site currently says "Kontaktoni për orarin"
+  (contact us for hours).
+- **The food menu.** Only the event-menu placeholders exist. Add real dishes and prices in the admin.
+- **Sharper photos.** The current ones are at most 904 px wide and look soft on large screens.
+  Originals of 2000 px or more would be ideal.
+- **Reviews.** The site links to Google reviews and Instagram rather than showing quotes. Real
+  quotes (with the guests' permission) can be added later.
+- **Privacy page** (`/privacy`). Read it once and adjust anything that differs in practice, such as
+  how long records are kept.

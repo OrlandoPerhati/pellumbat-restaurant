@@ -8,7 +8,7 @@ node_modules/
 # Wrangler local state — local D1 database, build cache, logs
 .wrangler/
 
-# Local data — only used by the legacy Node server, contains reservations
+# Old local data from the retired Node server (contains guests' reservations): never commit it
 data/reservations.json
 server.*.log
 

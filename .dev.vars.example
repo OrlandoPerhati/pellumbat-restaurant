@@ -1,3 +1,18 @@
-# Copy this file to .dev.vars (which is gitignored) for local `wrangler pages dev`.
-# In production set the same values via: wrangler pages secret put ADMIN_PASSWORD
+# Copy this file to .dev.vars (it is gitignored) for local development with `npm run dev`.
+# In production, set each value as a secret instead, for example:
+#   npx wrangler pages secret put ADMIN_PASSWORD --project-name=pellumbat-e-paqes
+
+# Required: the admin dashboard password. Use a long passphrase in production.
 ADMIN_PASSWORD=change-this-locally
+
+# Bot check for the booking form (Cloudflare Turnstile). Not needed locally: on localhost the
+# check is skipped. In production a missing key turns online bookings off on purpose.
+# TURNSTILE_SECRET_KEY=
+
+# Emails through Resend (https://resend.com). Without a key the site works but sends no emails.
+# RESEND_API_KEY=
+# Where new-request notifications go:
+# OWNER_EMAIL=
+# Sender on a domain you verified in Resend, for example: Pellumbat e Paqes <rezervime@your-domain.al>
+# Without it the Resend test sender is used, which only delivers to the Resend account's own address.
+# EMAIL_FROM=
